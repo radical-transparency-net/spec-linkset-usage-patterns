@@ -1,8 +1,8 @@
-# RT-P03 :: Content Negotiation Menu
+# RT-P03: Content Negotiation Menu
 
 ## Pattern Name
 
-[RT-P03 :: Content Negotiation Menu][RT-P03]
+[RT-P03: Content Negotiation Menu][RT-P03]
 
 
 ## Goal

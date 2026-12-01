@@ -1,8 +1,8 @@
-# RT-P01 :: Profile Conformity Declarations
+# RT-P01: Profile Conformity Declarations
 
 ## Pattern Name
 
-[RT-P01 :: Profile Conformity Declaration][RT-P01]
+[RT-P01: Profile Conformity Declaration][RT-P01]
 
 ## Goal
 
@@ -25,7 +25,7 @@ The movement toward Radical Transparency shifts the architectural burden from as
 
 ## Encoding
 
-### @LVL0 :: pure declaration
+### @LVL0: pure declaration
 
 Profile declarations are made using the profile link relation ([RFC 6906][RFC 6906]).
 
@@ -36,7 +36,7 @@ Link: <profile-uri>; rel=profile
 
 As Ludwig Wittgenstein's quote "meaning is use" would have it: the use of the profile-uri inside a profile-declaration gives it its meaning. Any resource declaring its conformance to a profile-uri, creates it as such: allowing to compare conformances, and reliably predict available affordances to any client.
 
-### @LVL1 :: resolve and add type definition
+### @LVL1: resolve and add type definition
 
 Additional minor effort should be considered. Through the following extra provisioning, the introduction of any profile-uri adds clear intentionality and thus trust.
 
@@ -52,7 +52,7 @@ Link: <http://www.w3.org/ns/dx/prof/Profile>; rel=type
 > **Design Note (`prof:Profile`):** Typing the profile URI with `<http://www.w3.org/ns/dx/prof/Profile>` cleanly denotes the conceptual class *Profile* without forcing any specific validation schema or RDF profile-description format (delegating formal descriptions to `@LVL2` via `rel="describedby"`).
 
 
-### @LVL2 :: provide description
+### @LVL2: provide description
 
 Finally, to more elaborately describe the profile and its intended use, this response can link to a separate profile-description resource:
 
