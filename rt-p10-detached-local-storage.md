@@ -10,14 +10,14 @@
 
 Unlike patterns RT-P01 through RT-P09, which are strictly implemented on the server-side to govern web-scale resource discovery and negotiation, RT-P10 is a client-side environment pattern. It defines a vision for how digital assets at rest on a physical filesystem maintain their machine-actionable metadata.
 
-Instead of executing HTTP transactions, RT-P10 utilizes local file anchors (relative URIs) to bind detached local binaries to their global, web-resolvable profiles and persistent identities. It is intended for implementation by download clients, browser plugins, navigators or viewers or file-systems, and local data integration pipelines.
+Instead of executing HTTP transactions, RT-P10 utilises local file anchors (relative URIs) to bind detached local binaries to their global, web-resolvable profiles and persistent identities. It is intended for implementation by download clients, browser plugins, navigators or viewers or file-systems, and local data integration pipelines.
 
 This should become an integral approach to proper flagging (security sandboxing) of filesystems on 'connected' devices: tracing the (untrusted) provenance of downloads should go hand in hand with caching retrieved 'navigational information' on those resources.
 
 
 ## Goal 
 
-The objective of this pattern is to prevent the instant loss of semantic context, profile compliance, and web identity that occurs when a digital asset is downloaded and detached from its HTTP transport layer onto a local filesystem. By utilizing non-invasive sidecar linksets and OS-level extended attributes, downloaded files remain self-describing, discoverable, and linkable without altering the original binary payloads.
+The objective of this pattern is to prevent the instant loss of semantic context, profile compliance, and web identity that occurs when a digital asset is downloaded and detached from its HTTP transport layer onto a local filesystem. By utilising non-invasive sidecar linksets and OS-level extended attributes, downloaded files remain self-describing, discoverable, and linkable without altering the original binary payloads.
 
 
 ## Motivation
@@ -29,10 +29,10 @@ On the web, content negotiation and HTTP headers dynamically communicate rich me
 
 ## Encoding
 
-The detached metadata is materialized on the filesystem using two mutually reinforcing, non-invasive mechanisms:
+The detached metadata is materialised on the filesystem using two mutually reinforcing, non-invasive mechanisms:
 
 * The Deterministic Sidecar (*.ls.json): For any downloaded payload file named [filename].[ext], a companion file named [filename].[ext].ls.json is placed in the exact same directory. 
-  * The sidecar MUST be a valid RFC 9264 Linkset serialized as JSON (`application/linkset+json`).
+  * The sidecar MUST be a valid RFC 9264 Linkset serialised as JSON (`application/linkset+json`).
   * The linkset's anchor uses a local relative file path (e.g., ./[filename].[ext]) to identify the payload.
   * The linkset binds this local anchor to global HTTP/HTTPS target URIs (for profiles, licenses, and PIDs).
 
