@@ -185,7 +185,7 @@ To facilitate cross-stack interoperability, machines can apply spontaneous equiv
 | Link Relation (`rel`) | Primary RDF / OWL Predicate | Target Attribute Mapping | Semantic & Entailment Rule |
 | :--- | :--- | :--- | :--- |
 | `profile` | `dct:conformsTo` | `prof:hasProfile` | Conformity statement: Resource guarantees compliance with the identified profile URI. |
-| `http://schema.org/hasPart` | `schema:hasPart` | `prof:isProfileOf` | Transitive profile inheritance: <br><code>(A conformsTo P₁) ∧ (P₁ hasPart P₂) ⇒ (A conformsTo P₂)</code> |
+| `schema:hasPart` | `schema:hasPart` | `prof:isProfileOf` | Transitive profile inheritance: <br><code>(A conformsTo P₁) ∧ (P₁ hasPart P₂) ⇒ (A conformsTo P₂)</code> |
 | `cite-as` | `dct:identifier` | `schema:identifier` | Canonical citation anchor; binds representations back to their persistent identifier (PID/DOI). |
 | `describedby` | `wdrs:describedby` | `rdfs:seeAlso` | Points to a descriptive metadata representation of the anchor resource. |
 | `alternate` | `iana:alternate` | `dct:format`, `dct:language` | Representation variant available through content negotiation. |
