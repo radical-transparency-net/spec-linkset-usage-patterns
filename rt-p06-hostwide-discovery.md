@@ -1,8 +1,8 @@
-# RT-P06 :: Hostwide Resource Discovery
+# RT-P06: Hostwide Resource Discovery
 
 ## Pattern Name
 
-[RT-P06 :: Hostwide Resource Discovery][RT-P06]
+[RT-P06: Hostwide Resource Discovery][RT-P06]
 
 ## Goal
 

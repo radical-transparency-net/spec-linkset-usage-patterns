@@ -1,8 +1,8 @@
-# RT-P09 :: Release Linking
+# RT-P09: Release Linking
 
 ## Pattern Name
 
-[RT-P09 :: Release Linking][RT-P09]
+[RT-P09: Release Linking][RT-P09]
 
 ## Goal
 

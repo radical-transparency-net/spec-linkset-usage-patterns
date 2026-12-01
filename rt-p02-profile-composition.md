@@ -1,8 +1,8 @@
-# RT-P02 :: Profile Composition
+# RT-P02: Profile Composition
 
 ## Pattern Name
 
-[RT-P02 :: Profile Composition][RT-P02]
+[RT-P02: Profile Composition][RT-P02]
 
 ## Goal
 

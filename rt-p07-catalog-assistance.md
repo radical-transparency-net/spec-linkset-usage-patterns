@@ -1,8 +1,8 @@
-# RT-P07 :: Catalogue Assisted Resource Exposure
+# RT-P07: Catalogue Assisted Resource Exposure
 
 ## Pattern Name
 
-[RT-P07 :: Catalogue Assisted Resource Exposure][RT-P07]
+[RT-P07: Catalogue Assisted Resource Exposure][RT-P07]
 
 ## Goal
 

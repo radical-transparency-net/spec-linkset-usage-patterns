@@ -159,7 +159,7 @@
          id="tspan1621"
          style="font-size:4.7625px;fill:#1a5fb4;stroke:none;stroke-width:0.264583"
          x="12.461514"
-         y="36.383568">@LVL0 :: declare conformance</tspan></text>
+         y="36.383568">@LVL0: declare conformance</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:4.7625px;line-height:1.25;font-family:'Liberation Mono';-inkscape-font-specification:'Liberation Mono';fill:#613583;stroke-width:0.264583"
@@ -170,7 +170,7 @@
          id="tspan1627"
          style="font-size:4.7625px;fill:#613583;stroke:none;stroke-width:0.264583"
          x="12.398739"
-         y="78.716896">@LVL1 :: resolve and show intent</tspan></text>
+         y="78.716896">@LVL1: resolve and show intent</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:4.7625px;line-height:1.25;font-family:'Liberation Mono';-inkscape-font-specification:'Liberation Mono';fill:#26a269;stroke-width:0.264583"
@@ -181,7 +181,7 @@
          id="tspan1633"
          style="font-size:4.7625px;fill:#26a269;stroke:none;stroke-width:0.264583"
          x="12.505703"
-         y="121.05023">@LVL2 :: provide description</tspan></text>
+         y="121.05023">@LVL2: provide description</tspan></text>
     <circle
        style="fill:#dc8add;stroke:#5e5c64;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0.529167, 0.264583"
        id="circle1637"
