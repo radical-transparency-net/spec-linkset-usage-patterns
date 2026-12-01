@@ -264,9 +264,9 @@ Depending on your role and architecture, we recommend the following traversal pa
 
 The Radical Transparency framework is deliberately designed as a lightweight bootstrap to harmonise existing and emerging initiatives:
 
-*   **OGC (Open Geospatial Consortium):** Aligning linkset discovery with OGC API Records, STAC, and the Machine-Interpretable Standards initiative.
-*   **CODATA / CDIF (Cross-Domain Interoperability Framework):** Providing transport-level linkset signaling for CDIF discovery and content-negotiation recommendations.
-*   **EOSC (European Open Science Cloud):** Contributing low-overhead conformity declaration patterns to the EOSC Interoperability Framework (EOSC-IF).
+*   **<dfn data-abbr>Open Geospatial Consortium</dfn>:** Aligning linkset discovery with OGC API Records, STAC, and the Machine-Interpretable Standards initiative.
+*   **CODATA / <dfn data-abbr>Cross-Domain Interoperability Framework</dfn>:** Providing transport-level linkset signaling for CDIF discovery and content-negotiation recommendations.
+*   **<dfn data-abbr>European Open Science Cloud</dfn>:** Contributing low-overhead conformity declaration patterns to the  <dfn data-abbr="EOSC-IF">EOSC Interoperability Framework</dfn>
 *   **FAIR Signposting & ResourceSync:** Expanding the Signposting link relation suite and generalising sitemap link extensions.
 *   **ODIS / Ocean-Info-Hub:** Demonstrating decentralised, low-cost metadata indexing across global marine data repositories.
 
