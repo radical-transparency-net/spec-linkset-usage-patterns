@@ -156,13 +156,13 @@ Specifically in relation to our own proposed patterns, here are a number of equi
 
 ```turtle
 # Example: Link-Relation patterns as RDF
-@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dct:     <http://purl.org/dc/terms/> .
 @prefix schema:  <http://schema.org/> .
 @prefix iana:    <http://www.iana.org/assignments/relation/> .
 
 # 1. Profile conformity (RT-P01)
 <https://data.example.org/dataset-123>
-  dcterms:conformsTo <https://example.org/profiles/marine-ctd-v2> .
+  dct:conformsTo <https://example.org/profiles/marine-ctd-v2> .
 
 # 2. Profile composition inference (RT-P02)
 <https://example.org/profiles/marine-ctd-v2>
@@ -170,13 +170,13 @@ Specifically in relation to our own proposed patterns, here are a number of equi
 
 # 3. Persistent identification (RT-P04)
 <https://data.example.org/dataset-123>
-  dcterms:identifier <https://doi.org/10.5072/example-doi> .
+  dct:identifier <https://doi.org/10.5072/example-doi> .
 
 # 4. Structural subsetting (RT-P05)
 <https://data.example.org/api/subset?bbox=51,2,52,3>
   iana:collection <https://data.example.org/api/> .
 <https://data.example.org/api/>
-  dcterms:identifier <https://doi.org/10.5072/example-doi> .
+  dct:identifier <https://doi.org/10.5072/example-doi> .
 ```
 
 
@@ -184,11 +184,11 @@ To facilitate cross-stack interoperability, machines can apply spontaneous equiv
 
 | Link Relation (`rel`) | Primary RDF / OWL Predicate | Target Attribute Mapping | Semantic & Entailment Rule |
 | :--- | :--- | :--- | :--- |
-| `profile` | `dcterms:conformsTo` | `prof:hasProfile` | Conformity statement: Resource guarantees compliance with the identified profile URI. |
+| `profile` | `dct:conformsTo` | `prof:hasProfile` | Conformity statement: Resource guarantees compliance with the identified profile URI. |
 | `http://schema.org/hasPart` | `schema:hasPart` | `prof:isProfileOf` | Transitive profile inheritance: <br><code>(A conformsTo P₁) ∧ (P₁ hasPart P₂) ⇒ (A conformsTo P₂)</code> |
-| `cite-as` | `dcterms:identifier` | `schema:identifier` | Canonical citation anchor; binds representations back to their persistent identifier (PID/DOI). |
+| `cite-as` | `dct:identifier` | `schema:identifier` | Canonical citation anchor; binds representations back to their persistent identifier (PID/DOI). |
 | `describedby` | `wdrs:describedby` | `rdfs:seeAlso` | Points to a descriptive metadata representation of the anchor resource. |
-| `alternate` | `iana:alternate` | `dcterms:format`, `dcterms:language` | Representation variant available through content negotiation. |
+| `alternate` | `iana:alternate` | `dct:format`, `dct:language` | Representation variant available through content negotiation. |
 | `collection` / `item` | `iana:collection` / `iana:item` | `rdfs:member`, `dcat:catalog` | Structural aggregation and containment for files, subsets, and catalogs. |
 | `latest-version` | `iana:latest-version` | `dcat:hasCurrentVersion` | Lineage pointer resolving the Series/Release paradox. |
 
