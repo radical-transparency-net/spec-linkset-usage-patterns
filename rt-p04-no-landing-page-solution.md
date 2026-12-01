@@ -1,8 +1,8 @@
-# RT-P04 :: No Landing (intermediate) Page Solution
+# RT-P04: No Landing (intermediate) Page Solution
 
 ## Pattern Name
 
-[RT-P04 :: No Landing Page Solution][RT-P04]
+[RT-P04: No Landing Page Solution][RT-P04]
 
 
 

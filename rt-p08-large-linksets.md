@@ -1,8 +1,8 @@
-# RT-P08 :: Large Linkset Split-up
+# RT-P08: Large Linkset Split-up
 
 ## Pattern Name
 
-[RT-P08 :: Large Linkset Split-up][RT-P08]
+[RT-P08: Large Linkset Split-up][RT-P08]
 
 ## Goal
 

@@ -1,8 +1,8 @@
-# RT-P05 :: Subsetting API
+# RT-P05: Subsetting API
 
 ## Pattern Name
 
-[RT-P05 :: Subsetting API][RT-P05]
+[RT-P05: Subsetting API][RT-P05]
 
 ## Goal
 

@@ -1,8 +1,8 @@
-# RT-P10 :: Detached Local Storage
+# RT-P10: Detached Local Storage
 
 ## Pattern Name
 
-[RT-P10 :: Detached Local Storage][RT-P10]
+[RT-P10: Detached Local Storage][RT-P10]
 
 
 
