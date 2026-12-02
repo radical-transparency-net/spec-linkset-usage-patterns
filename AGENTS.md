@@ -6,7 +6,7 @@ This repository (`radical-transparency-net/spec-linkset-usage-patterns`) holds t
 
 ## 1. Authoritative Directives
 
-- **Strictly English Repository Artifacts:** All specification text, diagrams, documentation, HTML wrapper code, and commit-ready notes must be written in clear, factual English.
+- **Strictly English Repository Artifacts:** All specification text, diagrams, documentation, HTML wrapper code, and commit-ready notes must be written in clear, factual English (`en-GB`).
 - **Canonical Markdown + SVG Sources:** Keep `rt-patterns-overview.md`, `rt-p01-*.md` through `rt-p10-*.md`, and `rt-*.svg` diagrams in the root alongside `index.html` so relative links (`./rt-p01-profile-declaration.svg`) resolve identically on GitHub and inside ReSpec.
 - **Dual-Mode Link Hygiene:** Keep standalone Markdown relative links valid (e.g., `./rt-p01-profile-declaration.md`) and update `PATTERN_ID_MAP` in `index.html` if pattern filenames or section IDs change.
 - **Zero Secrets:** Never commit credentials, tokens, or local IDE overrides (`.agents/local/**` and `.agents/rules/local-*` are git-ignored).

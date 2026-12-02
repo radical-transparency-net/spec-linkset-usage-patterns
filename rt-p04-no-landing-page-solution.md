@@ -23,7 +23,7 @@ In the current web landscape, persistent identifiers (PIDs) like DOIs typically 
 This landing page functions as an intermediate gateway. Its layout and affordances depend on the implementation provided, but generally offers a combination of these:
 
 * mentioning the core persistent identifier for citations
-* highlighting core metadata information (author, title, owner, license, ...)
+* highlighting core metadata information (author, title, owner, licence, ...)
 * share navigation paths to associated metadata records in various models, or services that visualize them
 * including providing the actual artifact/content download link
 

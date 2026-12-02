@@ -16,9 +16,9 @@ This is a technical prerequisite for automated interoperability, allowing humans
 
 Specifically, RT-P05 seeks to avoid resp. achieve these two 'states':
 
-* The Broken Chain: This represents a failure state where a subset URI (e.g., a complex search result) provides data but lacks machine-readable pointers to its origin. Without these links, an automated agent cannot determine the parent dataset's license, find the API's technical capabilities (e.g. OpenAPI), or verify the data's persistent identity. This forces AI agents and bots into "statistical guesswork," leading to late unpleasant surprises, wasted time, unreliable interpretation of high-stakes information where the "implicit" context is lost, and increasingly also hallucination that can be avoided.
+* The Broken Chain: This represents a failure state where a subset URI (e.g., a complex search result) provides data but lacks machine-readable pointers to its origin. Without these links, an automated agent cannot determine the parent dataset's licence, find the API's technical capabilities (e.g. OpenAPI), or verify the data's persistent identity. This forces AI agents and bots into "statistical guesswork," leading to late unpleasant surprises, wasted time, unreliable interpretation of high-stakes information where the "implicit" context is lost, and increasingly also hallucination that can be avoided.
 
-* Maximum Boredom (aka minimal surprise): This is the architectural preference for utilizing mature, standardized, and highly predictable IETF RFCs and OGC patterns. True interoperability is achieved when the discovery path is so standardized it becomes "boring" to the developer or bot. By relying on ubiquitous standards like RFC 8288 (Web Linking), the need for custom logic or proprietary integration is removed. The navigation from a fragment to its dataset or API definition becomes deterministic, predictable, and machine-actionable by design.
+* Maximum Boredom (aka minimal surprise): This is the architectural preference for utilising mature, standardised, and highly predictable IETF RFCs and OGC patterns. True interoperability is achieved when the discovery path is so standardised it becomes "boring" to the developer or bot. By relying on ubiquitous standards like RFC 8288 (Web Linking), the need for custom logic or proprietary integration is removed. The navigation from a fragment to its dataset or API definition becomes deterministic, predictable, and machine-actionable by design.
 
 ## Encoding 
 
@@ -105,7 +105,7 @@ The following link relations are mandated for declaring the machine-readable lin
 | rel="collection"   | [RFC 6573 - item/collection relations][RFC 6573] | Points from any fragment to the parent base-uri or entrypoint for the api. This base identifies the entity that would be listed in an api-catalog, and have further links to formal descriptions.
 
 
-Additionally we recommend cataloging and describing the webservice api by blending in the link relations from [RFC 9727] and [RFC 8631]:
+Additionally, we recommend cataloguing and describing the webservice API by blending in the link relations from [RFC 9727] and [RFC 8631]:
 
 | Relation Type	     | Specification Source	                            | Technical Function | 
 | ------------------ | ------------------------------------------------ | ------------------ |
@@ -151,8 +151,8 @@ We consider for this example the functional "roles" of the various resources to 
 Applying the pattern straightforwardly simply means:
 
 1. fragments are attached to their base, and for convenience directly to its linkset
-1. that linkset connects them to the dataset, a catalog, and its descriptions via its linkset
-1. a catalog is actually listing the service for discoverability
+1. that linkset connects them to the dataset, a catalogue, and its descriptions via its linkset
+1. a catalogue is actually listing the service for discoverability
 
 ### API resources group up and provide a linkset
 

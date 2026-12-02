@@ -26,7 +26,7 @@ The real world implementations of content-negotiation often rely on the 303 See 
 
 This mechanism creates a "Broken Chain" phenomenon for machine agents. Upon following the redirect, the agent arrives at a specific representation but often loses the state and context of the original Conceptual URI. Without explicit protocol-level signaling, the agent becomes "stranded" on a single variant, losing visibility of the "menu" of other available representations and the semantic metadata associated with the conceptual identity.
 
-The Radical Transparency (RT) framework solves this by enforcing an Identity Anchor within the representation layer. By utilizing rel="self" for identity persistence. With this the server ensures that the chain of identity remains unbroken and that the full "representation menu" remains discoverable post-redirect.
+The Radical Transparency (RT) framework solves this by enforcing an Identity Anchor within the representation layer. By utilising rel="self" for identity persistence. With this the server ensures that the chain of identity remains unbroken and that the full "representation menu" remains discoverable post-redirect.
 
 
 ## Applicability
@@ -76,7 +76,7 @@ Link: <concept-uri>; rel=self
 
 ### Variant Menu Level (Options)
 
-The above link-relations can reuseably be coded into a central linkset that functions as a local navigation map between all these resources. This linkset then actually materializes this "menu of variants".
+The above link-relations can be coded into a reusable central linkset that functions as a local navigation map between all these resources. This linkset then materialises this "menu of variants".
 
 In that case all uri playing a role in the pattern (i.e. the concept-resource, all representation-variants and the variant-menu) should simply refer to that available variant-menu-linkset through
 

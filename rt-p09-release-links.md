@@ -6,7 +6,7 @@
 
 ## Goal
 
-The objective of this pattern is to enable machine-actionable navigation through the lifecycle of a digital asset. By implementing standardized versioning relations, providers ensure that agents can autonomously discover the current state of a resource, its historical archive, and the specific permanent identifiers (PIDs) associated with individual releases.
+The objective of this pattern is to enable machine-actionable navigation through the lifecycle of a digital asset. By implementing standardised versioning relations, providers ensure that agents can autonomously discover the current state of a resource, its historical archive, and the specific permanent identifiers (PIDs) associated with individual releases.
 
 
 ## Motivation
@@ -36,7 +36,7 @@ This uses [RFC 5829] (Versioning) in a straightforward and minimalistic way:
 
 ## Sketch
 
-![catalog assisted discovery](./rt-p09-release-links.svg)  
+![catalogue-assisted discovery](./rt-p09-release-links.svg)
 *Sketch of the linkset-usage-pattern for release linking* 
 
 
