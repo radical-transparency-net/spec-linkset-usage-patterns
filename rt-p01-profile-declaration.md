@@ -16,7 +16,7 @@ The requirement for interoperability transcends simple data exchange; it necessi
 
 ### The Problem Space
 
-"Standards" are frequently insufficient for achieving guaranteed interoperability because they are designed for broad applicability, often containing numerous variables, optional parameters, and unrestricted payloads. In contrast, a Profile is a conceptual entity that captures the totality of guaranteed expectations for a digital asset. The architecture utilizes Profiles to narrow down the variables within a standard, thereby increasing agreement, certainties, and practical utility.
+"Standards" are frequently insufficient for achieving guaranteed interoperability because they are designed for broad applicability, often containing numerous variables, optional parameters, and unrestricted payloads. In contrast, a Profile is a conceptual entity that captures the totality of guaranteed expectations for a digital asset. The architecture utilises Profiles to narrow down the variables within a standard, thereby increasing agreement, certainties, and practical utility.
 
 ### Radical Transparency
 
@@ -65,7 +65,7 @@ Link: <profile-description-uri>; rel=describedby
 
 The body of such a description resource should cover its intentions and provided guarantees. Additionally it can contain or link to resources that allow formal validation of the declared conformance.
 
-Note that the `<profile-uri>` itself can fulfill this role.
+Note that the `<profile-uri>` itself can fulfil this role.
 
 Finally, the format approach to use for these actual profile descriptions is deliberately not a part of this pattern. Many such competing profile-description approaches exist, and are proving to be useful in different application domains (e.g. [dx-prof] and [ro-crate]). 
 
@@ -113,7 +113,7 @@ Consistent with [Jon Postel’s Robustness Principle](https://en.wikipedia.org/w
 Content-Type: main/subtype; profile="<profile-uri>"
 ```
 
-> **Scope Note (Resource vs. Representation):** Note that `Content-Type; profile=...`—as well as W3C [Content Negotiation by Profile][dx-prof-conneg]—strictly profiles the returned *representation* (media-type serialization), whereas `Link: <profile-uri>; rel="profile"` scopes conformity to the link `anchor` resource (either the conceptual resource or a specific variant URI acting as its own resource). See *Profiling Resources vs. Representations* in [the Master Overview][RT-intro].
+> **Scope Note (Resource vs. Representation):** Note that `Content-Type; profile=...`—as well as W3C [Content Negotiation by Profile][dx-prof-conneg]—strictly profiles the returned *representation* (media-type serialisation), whereas `Link: <profile-uri>; rel="profile"` scopes conformity to the link `anchor` resource (either the conceptual resource or a specific variant URI acting as its own resource). See *Profiling Resources vs. Representations* in [the Master Overview][RT-intro].
 
 * RDF triple syntax captures conformity declarations through dct:conformsTo
 

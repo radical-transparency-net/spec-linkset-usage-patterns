@@ -17,7 +17,7 @@ The goal of this document is to lay down a proposal to formalise the «Declare»
 Today data exchange remains heavily constrained by **"assumed compatibility"** — a hopeful but fragile reliance on the belief that systems (and the developers behind them) "inside the room" share the same implicit schemas, coordinate reference systems, vocabularies, and units. When these digital assets are consumed by autonomous crawlers, cross-domain harvesters, or AI agents outside that room, these safe boundaries are challenged, and this belief system collapses, resulting in statistical guesswork, broken chains, and semantic drift.
 
 > **Technical Definition:**  
-> **Radical Transparency's Declare Step (Foundational Layer)** is an architectural discipline requiring digital resources and services to explicitly declare their structural, semantic, and relational conformity directly within the web's transport and discovery layers (via HTTP headers, RFC 9264 linksets, and sitemaps). Instead of forcing consumers into statistical guesswork, data producers declare machine-verifiable conformity; in return, the burden of contextualization, human interface design, and client-side rendering shifts to user agents and client applications.
+> **Radical Transparency's Declare Step (Foundational Layer)** is an architectural discipline requiring digital resources and services to explicitly declare their structural, semantic, and relational conformity directly within the web's transport and discovery layers (via HTTP headers, RFC 9264 linksets, and sitemaps). Instead of forcing consumers into statistical guesswork, data producers declare machine-verifiable conformity; in return, the burden of contextualisation, human interface design, and client-side rendering shifts to user agents and client applications.
 
 This practice has always been part of the OSI-stack practical design: each layer clearly indicating the type of information it transports, avoiding all guesses about the next layer to select and activate for processing. For too long the web layer has been mistaken as the final presentation and application layer: assuming all further processing will be done by knowledgeable (human) experts. We argue however that the many Web APIs make the HTTP layer a transport layer itself, and that experts too can use additional hints.
 
@@ -27,7 +27,7 @@ For the foundational philosophy, the historical navigation analogies, and the de
 > Portier, M., Ulrichts, B., Decruw, C., Baggali, H., Nielandt, J., Goley, J., Van Maldeghem, L., Exter, K., Delvenne, C., & Tyberghein, L. (2026). *Radical Transparency: A Vision for Scalable Interoperability*. Flanders Marine Institute (VLIZ).  
 > Available at: [https://open-science.vliz.be/papers/2026-radical-transparency-position/2026-radical-transparency-position.pdf](https://open-science.vliz.be/papers/2026-radical-transparency-position/2026-radical-transparency-position.pdf)
 
-This document offers a "master overview"—an entry point and operational map for the **10 Linkset Usage Patterns (RT-P01 to RT-P10)** that form the "Declare" step of the Radical Transparency concept. Far from inventing novel protocols, these patterns are governed by the principle of **"Maximum Boredom"**—solving complex federated interoperability challenges by applying mature, stable, and underutilized web standards.
+This document offers a "master overview"—an entry point and operational map for the **10 Linkset Usage Patterns (RT-P01 to RT-P10)** that form the "Declare" step of the Radical Transparency concept. Far from inventing novel protocols, these patterns are governed by the principle of **"Maximum Boredom"**—solving complex federated interoperability challenges by applying mature, stable, and underutilised web standards.
 
 ---
 
@@ -39,13 +39,13 @@ As a quick reminder we round up and describe the core parts we rely upon, ensuri
 
 
 ### IETF RFCs (The Protocol Backbone)
-*   **[RFC 8288 (Web Linking)][RFC 8288]**: Establishes the typed link model (`anchor`, `relation-type`, `target`, and target attributes) serialized in HTTP `Link` headers. 
+*   **[RFC 8288 (Web Linking)][RFC 8288]**: Establishes the typed link model (`anchor`, `relation-type`, `target`, and target attributes) serialised in HTTP `Link` headers.
 *   **[RFC 6906 (The 'profile' Link Relation Type)][RFC 6906]**: Provides the standard bootstrapping relation to signal conformity to a specification or profile URI.
 *   **[RFC 9264 (Linkset: Media Types and a Link Relation Type)][RFC 9264]**: Defines a pure textual (`application/linkset`) and JSON (`application/linkset+json`) serializations for sets of links, enabling reuse and efficiency. These function as local "maps" describing the relationships between resources.
-*   **[RFC 9727 (api-catalog)][RFC 9727]**: Standardizes host-wide API contract discovery via `/.well-known/api-catalog`.
-*   **[RFC 5829 (Version Navigation)][RFC 5829]**: Standardizes lifecycle relations (`latest-version`, `predecessor-version`, `version-history`) to make resource evolution machine-traversable.
-*   **[RFC 6573 (Item and Collection Link Relations)][RFC 6573]**: Defines `item` and `collection` for modeling structural membership and pagination.
-*   **[RFC 9309 (Robots Exclusion Protocol)][RFC 9309]**: Standardizes `/robots.txt` as the entry gate to web resources and sitemaps.
+*   **[RFC 9727 (api-catalog)][RFC 9727]**: Standardises host-wide API contract discovery via `/.well-known/api-catalog`.
+*   **[RFC 5829 (Version Navigation)][RFC 5829]**: Standardises lifecycle relations (`latest-version`, `predecessor-version`, `version-history`) to make resource evolution machine-traversable.
+*   **[RFC 6573 (Item and Collection Link Relations)][RFC 6573]**: Defines `item` and `collection` for modelling structural membership and pagination.
+*   **[RFC 9309 (Robots Exclusion Protocol)][RFC 9309]**: Standardises `/robots.txt` as the entry gate to web resources and sitemaps.
 
 ### Web Discovery & Semantics
 *   **[sitemaps.org Protocol][sitemaps-org]**: Creates an optimised, high-volume, host-wide URL discovery mechanism as an extension to `robots.txt`.
@@ -55,14 +55,14 @@ As a quick reminder we round up and describe the core parts we rely upon, ensuri
 
 
 ### IANA Registries (The Vocabulary of the Web)
-*   **[IANA Link Relations Registry][IANA relreg]**: Standardized relation types (`profile`, `alternate`, `describedby`, `item`, `collection`, `cite-as`, `latest-version`, `predecessor-version`, `api-catalog`).
+*   **[IANA Link Relations Registry][IANA relreg]**: Standardised relation types (`profile`, `alternate`, `describedby`, `item`, `collection`, `cite-as`, `latest-version`, `predecessor-version`, `api-catalog`).
 *   **[IANA Profile URIs Registry][IANA profreg]**: Formal registry for globally unique profile identifiers established under [RFC 7284].
 
 
 
 This is how we see these leading up to our usage patterns:
 
-1. The core mechanism of [web-linking][RFC 8288] was detached from its HTML birth-cradle and formalized so it can be applied through HTTP Link headers to any resource, regardless of the representations it produces.
+1. The core mechanism of [web-linking][RFC 8288] was detached from its HTML birth-cradle and formalised so it can be applied through HTTP Link headers to any resource, regardless of the representations it produces.
 2. For purposes of efficiency, simplicity and reuse, the [Linkset][RFC 9264] format delegates the publication of link relations from individual resources to Linkset resources.
 3. Useful (and thus reusable) link relations get claimed and assigned over various new IETF RFCs, as well as registered in the [IANA Link Relations Registry][IANA relreg].
 4. Among those, [the 'profile' link relation][RFC 6906] provides the bootstrap "conformance declaration strategy" for the Declare step of Radical Transparency.
@@ -76,7 +76,7 @@ Note that the above could suggest an order between these specifications and an o
 
 ## The Master Map: Interlocking Patterns
 
-The Radical Transparency framework organizes 10 modular patterns across three operational domains: **Conformity & Identity**, **Content & API Negotiation**, and **Host-Wide Discovery & Federation**, supplemented by a downstream client-side extension pattern for data at rest.
+The Radical Transparency framework organises 10 modular patterns across three operational domains: **Conformity & Identity**, **Content & API Negotiation**, and **Host-Wide Discovery & Federation**, supplemented by a downstream client-side extension pattern for data at rest.
 
 The diagram below maps how these ten patterns interlock and build upon IANA registers, core IETF RFCs, Sitemaps, and FAIR Signposting:
 
@@ -92,7 +92,7 @@ The diagram below maps how these ten patterns interlock and build upon IANA regi
 | **RT-P04** | [No Landing Page Solution][RT-P04] | Restores direct machine access to core data payloads by routing PIDs to content, treating the HTML landing page as just another metadata variant. | [RFC 8574] (`rel="cite-as"`), [RFC 8288], [signposting] |
 | **RT-P05** | [Subsetting API][RT-P05] | Anchors dynamic API queries and filtered slices back to their parent API endpoint (`rel="collection"`), which in turn links to the source dataset PID (`rel="cite-as"`) and the API service contract (`rel="api-catalog"`, `rel="service-desc"`). | [RFC 9727], [RFC 6573], [RFC 8288], [OGCAPI] |
 | **RT-P06** | [Hostwide Resource Discovery][RT-P06] | Augments standard web crawling paths (`robots.txt` → `sitemap.xml`) with typed link relations using ResourceSync `<rs:ln>` or SignMaps. | [RFC 9309], [sitemaps-org], [resourcesync], [signmaps] |
-| **RT-P07** | [Catalog Assistance][RT-P07] | Delegates large-scale asset discovery from flat sitemaps to specialized catalog and register entry points (DCAT, OGC Records, STAC). | [resourcesync], [RFC 9727], [OGCAPI] |
+| **RT-P07** | [Catalogue Assistance][RT-P07] | Delegates large-scale asset discovery from flat sitemaps to specialised catalogue and register entry points (DCAT, OGC Records, STAC). | [resourcesync], [RFC 9727], [OGCAPI] |
 | **RT-P08** | [Large Linkset Split-up][RT-P08] | Decomposes massive metadata link trees into smaller, cacheable, and lazy-loaded linkset fragments using `rel="item"` and `rel="collection"`. | [RFC 9264], [RFC 6573] |
 | **RT-P09** | [Release Linking][RT-P09] | Connects mutable conceptual resources ("latest") to immutable release snapshots (DOIs) and maps historical lineage. | [RFC 5829], [RFC 8574], [RFC 7089] |
 | **RT-P10** | [Detached Local Storage][RT-P10] | *Client-Side Extension:* Preserves web identity, licensing, and profile context for digital assets stored at rest via sidecar linksets and OS extended attributes. | [RFC 9264] (Relative Linksets), OS `xattr` |
@@ -141,14 +141,14 @@ This is a factual representation of the observed link relations in the wild. Dep
 
 #### Note on JSON-LD `@context` and RFC 9264 Linksets
 
-Alongside the `rtwl` vocabulary at `https://w3id.org/rt/ns/weblink`, an official JSON-LD 1.1 `@context` is published at `https://w3id.org/rt/ns/weblink.context.jsonld` for serializing **reified `rtwl:WebLink` and `rtwl:Linkset` observations** as `application/ld+json`.
+Alongside the `rtwl` vocabulary at `https://w3id.org/rt/ns/weblink`, an official JSON-LD 1.1 `@context` is published at `https://w3id.org/rt/ns/weblink.context.jsonld` for serialising **reified `rtwl:WebLink` and `rtwl:Linkset` observations** as `application/ld+json`.
 
 Note that Radical Transparency intentionally does **not** attach `Link: <...>; rel="http://www.w3.org/ns/json-ld#context"` to raw RFC 9264 `application/linkset+json` responses to produce `rtwl` triples directly:
 
 * **Key-to-predicate limitation:** JSON-LD 1.1 `@context` maps JSON object keys strictly to RDF predicates and cannot reify key names (`"alternate"`, `"type"`, `"profile"`) into `rtwl:rel` values or `rtwl:TargetAttribute` (`rtwl:key`/`rtwl:value`) blank nodes.
 * **Multi-level key collisions:** RFC 9264 reuses identical key names across nesting levels (`"linkset"` as both the root wrapper and a link relation; `"profile"` as both a link relation and a target attribute) alongside open extension relation IRIs and `"title*"` language arrays. Applying a generic JSON-LD `@context` directly to `application/linkset+json` (as illustrated in [RFC 9264] Appendix A) either collapses back into the direct triple (`⟨anchor⟩ ⟨rel⟩ ⟨target⟩`) discouraged above or introduces an incompatible intermediate RDF shape.
 
-Raw `application/linkset+json` therefore remains a pure Layer-7 wire format, while lossless lifting into `rtwl` RDF (serialized as Turtle or JSON-LD with `weblink.context.jsonld`) is handled by a deterministic linkset parser/mapper.
+Raw `application/linkset+json` therefore remains a pure Layer-7 wire format, while lossless lifting into `rtwl` RDF (serialised as Turtle or JSON-LD with `weblink.context.jsonld`) is handled by a deterministic linkset parser/mapper.
 
 ### Spontaneous Equivalence & Reasoning
 
@@ -189,7 +189,7 @@ To facilitate cross-stack interoperability, machines can apply spontaneous equiv
 | `cite-as` | `dct:identifier` | `schema:identifier` | Canonical citation anchor; binds representations back to their persistent identifier (PID/DOI). |
 | `describedby` | `wdrs:describedby` | `rdfs:seeAlso` | Points to a descriptive metadata representation of the anchor resource. |
 | `alternate` | `iana:alternate` | `dct:format`, `dct:language` | Representation variant available through content negotiation. |
-| `collection` / `item` | `iana:collection` / `iana:item` | `rdfs:member`, `dcat:catalog` | Structural aggregation and containment for files, subsets, and catalogs. |
+| `collection` / `item` | `iana:collection` / `iana:item` | `rdfs:member`, `dcat:catalog` | Structural aggregation and containment for files, subsets, and catalogues. |
 | `latest-version` | `iana:latest-version` | `dcat:hasCurrentVersion` | Lineage pointer resolving the Series/Release paradox. |
 
 ---
@@ -200,15 +200,15 @@ A frequent source of ambiguity in web architecture—and in the reading of [RFC 
 
 ![Resource vs. Representation Profiling](./rt-patterns-profile-subjects.svg)
 
-As captured in the domain model above, a single conceptual **Resource** (identified by its URI) can be materialized through multiple (`1..*`) **Representations** (e.g., a dataset served as Turtle, JSON-LD, CSV, or HTML). Consequently, profile conformity (`«conformsTo»`) operates at two distinct levels, corresponding to the blue and red arrows in the diagram:
+As captured in the domain model above, a single conceptual **Resource** (identified by its URI) can be materialised through multiple (`1..*`) **Representations** (e.g., a dataset served as Turtle, JSON-LD, CSV, or HTML). Consequently, profile conformity (`«conformsTo»`) operates at two distinct levels, corresponding to the blue and red arrows in the diagram:
 
 1. **Resource-Level Profiles (Blue `«conformsTo»`):**
-   * **Scope:** Captures format-independent guarantees about the resource or service as a whole—such as its domain semantics, required information elements, observational protocol, or API behavior (e.g., *"this resource represents a Marine CTD observational dataset"* or *"this endpoint behaves as an LDES stream"*).
+   * **Scope:** Captures format-independent guarantees about the resource or service as a whole—such as its domain semantics, required information elements, observational protocol, or API behaviour (e.g., *"this resource represents a Marine CTD observational dataset"* or *"this endpoint behaves as an LDES stream"*).
    * **Encoding:** Declared directly via **[RT-P01]** using `Link: <profile-uri>; rel="profile"` with the conceptual `<resource-uri>` as the link `anchor`.
 
 2. **Representation-Level Profiles (Red `«conformsTo»`):**
-   * **Scope:** Captures serialization-specific constraints, application schemas, or validation shapes governing one concrete representation (e.g., *"this Turtle payload conforms to the DCAT-AP 3.0 SHACL shapes"*, while *"this JSON-LD payload conforms to the Schema.org Dataset profile"*).
-   * **Selection & Negotiation ([Content Negotiation by Profile][dx-prof-conneg]):** When a client requests a specific profile via W3C *Content Negotiation by Profile* (e.g., using `Accept-Profile` / `Content-Profile` headers), negotiation operates specifically on these **representation-level (red) profiles** to select the matching serialization variant.
+   * **Scope:** Captures serialisation-specific constraints, application schemas, or validation shapes governing one concrete representation (e.g., *"this Turtle payload conforms to the DCAT-AP 3.0 SHACL shapes"*, while *"this JSON-LD payload conforms to the Schema.org Dataset profile"*).
+   * **Selection & Negotiation ([Content Negotiation by Profile][dx-prof-conneg]):** When a client requests a specific profile via W3C *Content Negotiation by Profile* (e.g., using `Accept-Profile` / `Content-Profile` headers), negotiation operates specifically on these **representation-level (red) profiles** to select the matching serialisation variant.
    * **Encoding:** Depending on how the representation is addressed, this conformity is expressed in three complementary ways:
      * **In transit (HTTP payload headers):** When a representation is returned in an HTTP response, its media type can carry the `profile` parameter directly:
 
@@ -247,12 +247,12 @@ Depending on your role and architecture, we recommend the following traversal pa
     *   Start with **[RT-P01]** to declare what profile your APIs and API outputs conform to.
     *   Review **[RT-P05]** to ensure dynamic query slices link back to parent datasets and API descriptions (`RFC 9727`).
     *   Implement **[RT-P08]** when metadata link trees exceed acceptable HTTP payload sizes.
-    *   Adopt **[RT-P07]** to expose OGC Records or DCAT catalogs as primary discovery gateways.
+    *   Adopt **[RT-P07]** to expose OGC Records or DCAT catalogues as primary discovery gateways.
 
 *   **Path C: For Harvesters, Crawlers, and AI Agent Developers (Consumption & Federation)**
     *   Start at **[RT-P06]** to discover resources host-wide via `/robots.txt` and augmented sitemaps.
     *   Consider **[RT-P01]** to recognise data and service conformance to select higher level processing stacks, or count and measure actual adoption rates.
-    *   Follow **[RT-P07]** to detect specialized catalogs and avoid brute-force crawls.
+    *   Follow **[RT-P07]** to detect specialised catalogues and avoid brute-force crawls.
     *   Use **[RT-P02]** to infer broad standard compliance from specific institutional profile declarations.
 
 *   **Path D: For Client-Side and Tooling Developers (Data at Rest)**
@@ -262,13 +262,13 @@ Depending on your role and architecture, we recommend the following traversal pa
 
 ## Cross-Organizational Alignment & Next Steps
 
-The Radical Transparency framework is deliberately designed as a lightweight bootstrap to harmonize existing and emerging initiatives:
+The Radical Transparency framework is deliberately designed as a lightweight bootstrap to harmonise existing and emerging initiatives:
 
 *   **OGC (Open Geospatial Consortium):** Aligning linkset discovery with OGC API Records, STAC, and the Machine-Interpretable Standards initiative.
 *   **CODATA / CDIF (Cross-Domain Interoperability Framework):** Providing transport-level linkset signaling for CDIF discovery and content-negotiation recommendations.
 *   **EOSC (European Open Science Cloud):** Contributing low-overhead conformity declaration patterns to the EOSC Interoperability Framework (EOSC-IF).
-*   **FAIR Signposting & ResourceSync:** Expanding the Signposting link relation suite and generalizing sitemap link extensions.
-*   **ODIS / Ocean-Info-Hub:** Demonstrating decentralized, low-cost metadata indexing across global marine data repositories.
+*   **FAIR Signposting & ResourceSync:** Expanding the Signposting link relation suite and generalising sitemap link extensions.
+*   **ODIS / Ocean-Info-Hub:** Demonstrating decentralised, low-cost metadata indexing across global marine data repositories.
 
 ### Envisioned Toolchain
 To accelerate adoption, VLIZ and its partners are prototyping lightweight, open-source reference implementations:
@@ -292,24 +292,24 @@ We foresee upcoming future publications around the releases of these tools, and 
 [RFC 9264]: https://www.rfc-editor.org/info/rfc9264                             "RFC 9264 Linksets"
 [RFC 9309]: https://www.rfc-editor.org/info/rfc9309                             "RFC 9309 Robots Exclusion Protocol"
 [RFC 9727]: https://www.rfc-editor.org/info/rfc9727                             "RFC 9727 api-catalog"
-[dx-prof]: https://www.w3.org/TR/dx-prof/                                      "The Profiles Vocabulary"
-[dx-prof-conneg]: https://www.w3.org/TR/dx-prof-conneg/                               "Content Negotiation by Profile"
-[Schema.org]: https://schema.org/                                                 "Schema.org Vocabulary"
+[dx-prof]: https://www.w3.org/TR/dx-prof/                                       "The Profiles Vocabulary"
+[dx-prof-conneg]: https://www.w3.org/TR/dx-prof-conneg/                         "Content Negotiation by Profile"
+[Schema.org]: https://schema.org/                                               "Schema.org Vocabulary"
 [ro-crate]: https://w3id.org/ro/crate/1.2                                       "The RO-Crate 1.2 Profile"
-[IANA relreg]: https://www.iana.org/assignments/link-relations/                    "IANA register of Link Relations"
-[IANA profreg]: https://www.iana.org/assignments/profile-uris/                      "IANA register of Profile URIs"
-[OGCAPI]: https://docs.ogc.org/is/18-062r2/18-062r2.html                      "OGC API - Processes - Part 1: Core"
-[signposting]: https://signposting.org/                                            "Signposting the Scholarly Web"
+[IANA relreg]: https://www.iana.org/assignments/link-relations/                 "IANA register of Link Relations"
+[IANA profreg]: https://www.iana.org/assignments/profile-uris/                  "IANA register of Profile URIs"
+[OGCAPI]: https://docs.ogc.org/is/18-062r2/18-062r2.html                        "OGC API - Processes - Part 1: Core"
+[signposting]: https://signposting.org/                                         "Signposting the Scholarly Web"
 [signmaps]: https://signposting.org/Signmap/                                    "An inventory technique for Signposting"
-[resourcesync]: https://www.openarchives.org/rs/1.1/resourcesync                    "The ResourceSync Framework Specification"
-[sitemaps-org]: https://www.sitemaps.org/protocol.html                              "The Sitemaps protocol"
-[RT-P01]: ./rt-p01-profile-declaration.md                                         "Profile Declaration"
-[RT-P02]: ./rt-p02-profile-composition.md                                         "Profile Composition"
-[RT-P03]: ./rt-p03-content-negotiation-menu.md                                    "Content Negotiation Menu"
-[RT-P04]: ./rt-p04-no-landing-page-solution.md                                    "No Landing Page Solution"
-[RT-P05]: ./rt-p05-subsetting-api.md                                              "Subsetting API"
-[RT-P06]: ./rt-p06-hostwide-discovery.md                                          "Hostwide Resource Discovery"
-[RT-P07]: ./rt-p07-catalog-assistance.md                                          "Catalog Listing to Assist Hostwide Discovery"
-[RT-P08]: ./rt-p08-large-linksets.md                                              "Large Linksets"
-[RT-P09]: ./rt-p09-release-links.md                                               "Linking versions and releases"
-[RT-P10]: ./rt-p10-detached-local-storage.md                                      "Detached local storage"
+[resourcesync]: https://www.openarchives.org/rs/1.1/resourcesync                "The ResourceSync Framework Specification"
+[sitemaps-org]: https://www.sitemaps.org/protocol.html                          "The Sitemaps protocol"
+[RT-P01]: ./rt-p01-profile-declaration.md                                       "Profile Declaration"
+[RT-P02]: ./rt-p02-profile-composition.md                                       "Profile Composition"
+[RT-P03]: ./rt-p03-content-negotiation-menu.md                                  "Content Negotiation Menu"
+[RT-P04]: ./rt-p04-no-landing-page-solution.md                                  "No Landing Page Solution"
+[RT-P05]: ./rt-p05-subsetting-api.md                                            "Subsetting API"
+[RT-P06]: ./rt-p06-hostwide-discovery.md                                        "Hostwide Resource Discovery"
+[RT-P07]: ./rt-p07-catalog-assistance.md                                        "Catalogue Listing to Assist Hostwide Discovery"
+[RT-P08]: ./rt-p08-large-linksets.md                                            "Large Linksets"
+[RT-P09]: ./rt-p09-release-links.md                                             "Linking versions and releases"
+[RT-P10]: ./rt-p10-detached-local-storage.md                                    "Detached local storage"
