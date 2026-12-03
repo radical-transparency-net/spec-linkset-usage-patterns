@@ -7,7 +7,7 @@
 
 ## Goal
 
-The objective of this design pattern is to resolve the mostly "hidden nature" of content-negotiation implementations on the web. 
+The objective of this design pattern is to resolve the mostly "hidden nature" of content negotiation implementations on the web. 
 
 To complement the existing practice this pattern encourages such implementations to expose the available variants and its possible interplay with redirection-practices. 
 
@@ -16,24 +16,24 @@ To complement the existing practice this pattern encourages such implementations
 
 ### Half-sided "negotiation" 
 
-In standard HTTP content-negotiation there is actually only a very limited level of negotiation-dialogue going on. Compared to the food-ordering conversation in a restaurant which starts with asking and browsing the menu of what is available, or even be guided to suggestions by a helpful waiter, the web model more reflects the reality of ordering a drink at a noisy high throughput festival-bar: you get to shout your preferred order, but will have to content yourself with whatever you get back. 
+In standard HTTP content negotiation there is actually only a very limited level of negotiation dialogue going on. Compared to the food-ordering conversation in a restaurant which starts with asking and browsing the menu of what is available, or even be guided to suggestions by a helpful waiter, the web model more reflects the reality of ordering a drink at a noisy high-throughput festival bar: you get to shout your preferred order, but will have to content yourself with whatever you get back. 
 
-Indeed, being confined to only one request-response cycle, the client can express its preference in HTTP-Accept headers, but still has to simply deal with how the server justifies its best offer to satisfy that. Through this linkset-pattern the service (and its both-sides negotiability) can be augmented.  By slipping in a linkset that encodes the menu of availability in the response header, a client can actively decide whether an alternative additional request promises to better fit its scenario. 
+Indeed, being confined to only one request-response cycle, the client can express its preference in HTTP `Accept` headers, but still has to simply deal with how the server justifies its best offer to satisfy that. Through this linkset pattern the service (and its both-sides negotiability) can be augmented.  By slipping in a linkset that encodes the menu of availability in the response header, a client can actively decide whether an alternative additional request promises to better fit its scenario. 
 
 ### The "Broken Chain" Problem
 
-The real world implementations of content-negotiation often rely on the 303 See Other status code to redirect a client from a Conceptual URI (the abstract identity of a resource) to a Representation URI (a specific file format like .ttl, .jsonld, or .html).
+The real world implementations of content negotiation often rely on the `303 See Other` status code to redirect a client from a _conceptual URI_ (the abstract identity of a resource) to a _representation URI_ (a specific file format like .ttl, .jsonld, or .html).
 
-This mechanism creates a "Broken Chain" phenomenon for machine agents. Upon following the redirect, the agent arrives at a specific representation but often loses the state and context of the original Conceptual URI. Without explicit protocol-level signaling, the agent becomes "stranded" on a single variant, losing visibility of the "menu" of other available representations and the semantic metadata associated with the conceptual identity.
+This mechanism creates a "Broken Chain" phenomenon for machine agents. Upon following the redirect, the agent arrives at a specific representation but often loses the state and context of the original _conceptual URI_. Without explicit protocol-level signaling, the agent becomes "stranded" on a single variant, losing visibility of the "menu" of other available representations and the semantic metadata associated with the conceptual identity.
 
-The Radical Transparency (RT) framework solves this by enforcing an Identity Anchor within the representation layer. By utilising rel="self" for identity persistence. With this the server ensures that the chain of identity remains unbroken and that the full "representation menu" remains discoverable post-redirect.
+The Radical Transparency (RT) framework solves this by enforcing an Identity Anchor within the representation layer, by utilising `rel="self"` for identity persistence. The server thereby ensures that the chain of identity remains unbroken and that the full "representation menu" remains discoverable post-redirect.
 
 
 ## Applicability
 
 This pattern SHOULD be applied to any resource within an interoperable data space that:
 
-* Exposes a Conceptual URI representing a distinct entity or digital asset.
+* Exposes a _conceptual URI_ representing a distinct entity or digital asset.
 * Provides multiple representations (variants) through HTTP content negotiation.
 
 
@@ -46,7 +46,7 @@ This leads to benefits for both design (overview and manageability) and operatio
 
 ### Conceptual Resource Level (Identity)
 
-When a client accesses a Conceptual URI (i.e. one supporting content-negotiation), the server MUST signal the availability of the alternative representations during the response or redirection process.
+When a client accesses a _conceptual URI_ (i.e. one supporting content negotiation), the server MUST signal the availability of the alternative representations during the response or redirection process.
 
 ```
 # from the <concept-uri>  anchor
@@ -73,12 +73,11 @@ Every representation variant (regardless of it being arrived at through any, one
 Link: <concept-uri>; rel=self
 ```
 
-
 ### Variant Menu Level (Options)
 
 The above link-relations can be coded into a reusable central linkset that functions as a local navigation map between all these resources. This linkset then materialises this "menu of variants".
 
-In that case all uri playing a role in the pattern (i.e. the concept-resource, all representation-variants and the variant-menu) should simply refer to that available variant-menu-linkset through
+In that case all URI playing a role in the pattern (i.e. the concept-resource, all representation-variants and the variant-menu) should simply refer to that available variant-menu-linkset through:
 
 ```
 # from any <uri> anchor in this pattern
@@ -88,9 +87,7 @@ Link: <variant-menu-lsjson-uri>
         ; rel=linkset; type="application/linkset", 
 ```
 
-And additionally have it map out the relative roles and relations:
-
-in `application/linkset+json` syntax:
+And additionally have it map out the relative roles and relations, shown in `application/linkset+json` syntax below:
 
 ```
 { "linkset":
@@ -114,7 +111,7 @@ in `application/linkset+json` syntax:
 
 ```
 
-in `application/linkset` syntax:
+And in `application/linkset` syntax as follows:
 
 ```
 <concept-uri>
@@ -133,15 +130,15 @@ in `application/linkset` syntax:
 
 ### Note on search index optimisation and rel=canonical
 
-A close relative to the `rel=self` relation is the `rel=canonical`, introduced in [RFC 6596][RFC 6596] to mark the "preferred URI" to use for a specific resource:
+A close relative to the `rel=self` relation is the `rel=canonical`, introduced in [RFC 6596][RFC 6596] to mark the _preferred URI_ to use for a specific resource:
 
-> In regard to the link relation type, "canonical" can be described informally as the author's preferred version of a resource.  More formally, the canonical link relation specifies the preferred IRI from a set of resources that return the context IRI's content in duplicated form.  Once specified, applications such as search engines can focus processing on the canonical, and references to the context (referring) IRI can be updated to reference the target (canonical) IRI.
+> In regard to the link relation type, "canonical" can be described informally as the author's preferred version of a resource.  More formally, the canonical link relation specifies the preferred <dfn data-abbr>Internationalized Resource Identifier</dfn> from a set of resources that return the context IRI's content in duplicated form.  Once specified, applications such as search engines can focus processing on the canonical, and references to the context (referring) IRI can be updated to reference the target (canonical) IRI.
 
-The prime application domain targeted here has clearly been search engines. Given the textual references and the list of cited implementations in [the appendix A of the rfc](https://www.rfc-editor.org/info/rfc6596/#appendix-A) this search-engine application-domain is likely even the sole trigger for this: avoiding some cannibalisation of "search-index-ranking" caused by the avoidable competition introduced by variants of essentially the same content from the same source.
+The prime application domain targeted here has clearly been search engines. Given the textual references and the list of cited implementations in [appendix A of the RFC](https://www.rfc-editor.org/info/rfc6596/#appendix-A) this search engine application-domain is likely even the sole trigger for this: avoiding some cannibalisation of "search-index-ranking" caused by the avoidable competition introduced by variants of essentially the same content from the same source.
 
-It should be clear the chosen `rel=self` label in this pattern is distinct from this, targetting the 'identifier' role, the one resource that caters for content-negotiation, not simply the 'preferred' one. 
+It should be clear the chosen `rel=self` label in this pattern is distinct from this, targeting the 'identifier' role, the one resource that caters for content negotiation, not simply the 'preferred' one. 
 
-Still, in cases where search-engine references is important for your resources, adding `rel=canonical` to the pattern should surely be considered. In such cases it should typically either (i) duplicate the resource marked as `rel=self` or (ii) aim for the human focus of search-engine use and directly mark the human-oriented variant (typically `type=text/html`).
+Still, in cases where search engine references are important for your resources, adding `rel=canonical` to the pattern should surely be considered. In such cases it should typically either (i) duplicate the resource marked as `rel=self` or (ii) aim for the human focus of search engine use and directly mark the human-oriented variant (typically `type=text/html`).
 
 
 ## Sketch
@@ -156,28 +153,30 @@ The following link relations are in use to describe the links between a core con
 
 | Relation Type	| Specification Source	| Technical Function | 
 | ------------- | ----------------------| ------------------ |
-| rel="self"	| [RFC 4287 - Atom Syndication Format][RFC 4287] | Acts as the Identity Anchor at each negotiation endpoint; it links the specific variants back to the central conceptual URI to restore the "Broken Chain" after redirects
-| rel="alternate"	| [RFC 8288 - Web Linking][RFC 8288] | Signals the availability of alternative representation variants (such as Turtle, JSON-LD, or HTML) for the conceptual resource
-| rel="linkset"	| [RFC 9264 - Linkset][RFC 9264] | Refers to the external Variant Menu (the linkset) in which all available options and their interrelationships are summarized in a machine-readable format.
-| rel="canonical"	| [RFC 6596 - The Canonical Link Relation][RFC 6596] | Refers to the authors' «preferred» variant. The one that is typically returned by search-engines.
+| `rel="self"`	| [RFC 4287 - Atom Syndication Format][RFC 4287] | Acts as the Identity Anchor at each negotiation endpoint; it links the specific variants back to the central conceptual URI to restore the "Broken Chain" after redirects
+| `rel="alternate"`	| [RFC 8288 - Web Linking][RFC 8288] | Signals the availability of alternative representation variants (such as Turtle, JSON-LD, or HTML) for the conceptual resource
+| `rel="linkset"`	| [RFC 9264 - Linkset][RFC 9264] | Refers to the external Variant Menu (the linkset) in which all available options and their interrelationships are summarized in a machine-readable format.
+| `rel="canonical"`	| [RFC 6596 - The Canonical Link Relation][RFC 6596] | Refers to the authors' _preferred_ variant. The one that is typically returned by search engines.
 
 
-See [IANA Link relations][IANA relreg]
+See [IANA Link relations][IANA relreg].
 
 
 ## Implementation Example: MarineInfo Case Study
 
 In this scenario, a machine agent requests the identity resource for a specific marine observation.
 
-Conceptual URI: https://marineinfo.org/id/institute/36  
-Target Variant: https://marineinfo.org/id/institute/36.html  
-Target Variant: https://marineinfo.org/id/institute/36.ttl  
-Target Variant: https://marineinfo.org/id/institute/36.jsonld  
-Variant Menu:   https://marineinfo.org/id/institute/36-ls.json  
+| Type | URI |
+| --- | --- |
+| Conceptual URI | https://marineinfo.org/id/institute/36 |
+| Target Variant | https://marineinfo.org/id/institute/36.html |
+| Target Variant | https://marineinfo.org/id/institute/36.ttl |
+| Target Variant | https://marineinfo.org/id/institute/36.jsonld |
+| Variant Menu | https://marineinfo.org/id/institute/36-ls.json |
 
 ### Conneg Request for text/turtle
 
-The client requests the conceptual resource with a preference for turtle.
+The client requests the conceptual resource with a preference for Turtle.
 The server redirects the agent while providing the linkset context.
 
 ```
@@ -254,5 +253,5 @@ Content-Type: application/linkset+json
 [RFC 6596]: https://www.rfc-editor.org/info/rfc6596                             "RFC 6596 The Canonical Link Relation"
 [RFC 8288]: https://www.rfc-editor.org/info/rfc8288                             "RFC 8288 Web Linking"
 [RFC 9264]: https://www.rfc-editor.org/info/rfc9264                             "RFC 9264 Linksets"
-[IANA relreg]: https://www.iana.org/assignments/link-relations/                    "IANA register of Link Relations"
-[RT-P03]: ./rt-p03-content-negotiation-menu.md                                    "Content Negotiation Menu"
+[IANA relreg]: https://www.iana.org/assignments/link-relations/                 "IANA register of Link Relations"
+[RT-P03]: ./rt-p03-content-negotiation-menu.md                                  "Content Negotiation Menu"
