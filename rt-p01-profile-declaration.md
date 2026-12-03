@@ -49,7 +49,13 @@ In that response, an extra HTTP `Link` header should expose its type as a profil
 Link: <http://www.w3.org/ns/dx/prof/Profile>; rel=type
 ```
 
-> **Design Note (`prof:Profile`):** Typing the profile URI with `<http://www.w3.org/ns/dx/prof/Profile>` cleanly denotes the conceptual class `Profile` without forcing any specific validation schema or RDF profile-description format (delegating formal descriptions to `@LVL2` via `rel="describedby"`).
+</aside>
+
+<aside class="note" title="Design note on prof:Profile">
+
+Typing the profile URI with `<http://www.w3.org/ns/dx/prof/Profile>` cleanly denotes the conceptual class `Profile` without forcing any specific validation schema or RDF profile-description format (delegating formal descriptions to `@LVL2` via `rel="describedby"`).
+
+</aside>
 
 ### @LVL2: Provide description
 
