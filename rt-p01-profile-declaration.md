@@ -52,10 +52,20 @@ Profile URIs themselves should resolve (i.e., be dereferenceable and provide an 
 
 In that response, an extra HTTP `Link` header should expose its type as a profile concept using the lightweight `Profile` class from W3C DX-PROF ([dx-prof]):
 
+<aside class="httpexchange" title="Profile type declaration" id="profile-type-declaration">
+
+**Request**
+```http
+HEAD <profile-uri> HTTP/1.1
 ```
-# from the <profile-uri> as anchor
+
+**Response**
+```http
+HTTP/1.1 200 OK
 Link: <http://www.w3.org/ns/dx/prof/Profile>; rel=type
 ```
+
+</aside>
 
 > **Design Note (`prof:Profile`):** Typing the profile URI with `<http://www.w3.org/ns/dx/prof/Profile>` cleanly denotes the conceptual class *Profile* without forcing any specific validation schema or RDF profile-description format (delegating formal descriptions to `@LVL2` via `rel="describedby"`).
 
@@ -65,11 +75,21 @@ Link: <http://www.w3.org/ns/dx/prof/Profile>; rel=type
 Finally, to more elaborately describe the profile and its intended use, this response can link to a separate profile-description resource:
 
 
+<aside class="httpexchange" title="Profile description discovery" id="profile-description-discovery">
+
+**Request**
+```http
+HEAD <profile-uri> HTTP/1.1
 ```
-# from the <profile-uri> as anchor
+
+**Response**
+```http
+HTTP/1.1 200 OK
 Link: <http://www.w3.org/ns/dx/prof/Profile>; rel=type
 Link: <profile-description-uri>; rel=describedby
 ```
+
+</aside>
 
 The body of such a description resource should cover its intentions and provided guarantees. Additionally it can contain or link to resources that allow formal validation of the declared conformance.
 
@@ -117,9 +137,20 @@ Consistent with [Jon Postel’s Robustness Principle](https://en.wikipedia.org/w
 
 * mime-type format allow for key-value style parameters, to be added, some use this to declare a 'profile'
  
+<aside class="httpexchange" title="Profile media type parameter" id="profile-media-type-parameter">
+
+**Request**
+```http
+GET <resource-uri> HTTP/1.1
 ```
-Content-Type: main/subtype; profile="<profile-uri>"
+
+**Response**
+```http
+HTTP/1.1 200 OK
+Content-Type: <main>/<subtype>; profile="<profile-uri>"
 ```
+
+</aside>
 
 > **Scope Note (Resource vs. Representation):** Note that `Content-Type; profile=...`—as well as W3C [Content Negotiation by Profile][dx-prof-conneg]—strictly profiles the returned *representation* (media-type serialisation), whereas `Link: <profile-uri>; rel="profile"` scopes conformity to the link `anchor` resource (either the conceptual resource or a specific variant URI acting as its own resource). See *Profiling Resources vs. Representations* in [the Master Overview][RT-intro].
 
@@ -134,29 +165,42 @@ Content-Type: main/subtype; profile="<profile-uri>"
 * The link-relations RFC allows non-registered relation-types to simply use full URI syntax. In combination with the above Dublin Core predicate, an equivalent encoding could be achieved through:
  
 
+<aside class="httpexchange" title="Conformance relation URI" id="conformance-relation-uri">
+
+**Request**
+```http
+HEAD <resource-uri> HTTP/1.1
 ```
+
+**Response**
+```http
+HTTP/1.1 200 OK
 Link: <profile-uri>; rel="http://purl.org/dc/terms/conformsTo"
 ```
+
+</aside>
 
 
 ## Implementation Example
 
 The following demonstrates a standard header discovery using a MarineInfo.org asset.
 
-Command (Direct Discovery):
+<aside class="example" title="MarineInfo profile discovery" id="marineinfo-profile-discovery">
 
-```
-curl -I https://marineinfo.org/id/dataset/90
+**Request**
+```http
+HEAD /id/dataset/90 HTTP/1.1
+Host: marineinfo.org
 ```
 
-Sample Header Output:
-
-```
+**Response**
+```http
 HTTP/1.1 200 OK
 Content-Type: text/turtle; charset=UTF-8
 Link: <https://semiceu.github.io/DCAT-AP/>; rel=profile
 ```
 
+</aside>
 
 
 
