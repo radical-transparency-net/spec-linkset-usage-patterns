@@ -207,19 +207,24 @@ Finally each API endpoint can play a similar game to
 
 For the link relation:
 
-```bash
-$ curl -LI --url "https://marineinfo.org/feed/dataset"
+<aside class="httpexchange" title="Dataset feed discovery" id="dataset-feed-discovery">
 
-HTTP/1.1 200 OK
-Link: <./dataset-feed.ls.json>    # e.g. for RT-P03 conneg menu and RT-P05 subsetting api
-      ; rel=linkset
-Link: </.well-known/api-catalog>
-      ; rel=api-catalog
-Link: </sitemaps/dataset-sitemap.xml>
-      ; rel=alternate
-      ; type="application/xml; profile=http://www.sitemaps.org/schemas/sitemap/0.9"
-...
+**Request**
+```http
+HEAD /feed/dataset HTTP/1.1
+Host: marineinfo.org
 ```
+
+**Response**
+```http
+HTTP/1.1 200 OK
+Link: <./dataset-feed.ls.json> ; rel=linkset
+Link: </.well-known/api-catalog> ; rel=api-catalog
+Link: </sitemaps/dataset-sitemap.xml> ; rel=alternate ; type="application/xml; profile=http://www.sitemaps.org/schemas/sitemap/0.9"
+```
+
+The `./dataset-feed.ls.json` link in the response can be used for, e.g., RT-P03 conneg menu and RT-P05 subsetting API.
+</aside>
 
 For the sitemap alternative:
 ```xml

@@ -52,9 +52,20 @@ This will typically be the HTML variant in common browser usage, but is obviousl
 The PID connects to the final content-location via practical resolving and possible redirects. 
 The link-back is ensured through a clear typed link-relation from that resulting anchor:
 
+<aside class="httpexchange" title="Cited resource identifier" id="cited-resource-identifier">
+
+**Request**
+```http
+HEAD <core-content-uri> HTTP/1.1
 ```
+
+**Response**
+```http
+HTTP/1.1 200 OK
 Link: <resource-pid-uri>; rel=cite-as
 ```
+
+</aside>
 
 This usage is fitting the intentions and ideas of the [FAIR-signposting 'Identifier' pattern](https://signposting.org/patterns/identifier/)
 
@@ -65,15 +76,35 @@ Architects may still choose between two primary design options to fit this patte
 
 In this approach, the existing HTML page describing the identified content is repurposed and linked to/from the actual content-url.
 
+<aside class="httpexchange" title="HTML description discovery" id="html-description-discovery">
+
+**Request**
+```http
+HEAD <core-content-uri> HTTP/1.1
 ```
-# from the <core-content-uri> as anchor
+
+**Response**
+```http
+HTTP/1.1 200 OK
 Link: <html-description-uri>; rel=describedby; type="text/html"
 ```
 
+</aside>
+
+<aside class="httpexchange" title="Core content discovery from HTML description" id="core-content-from-html-description">
+
+**Request**
+```http
+HEAD <html-description-uri> HTTP/1.1
 ```
-# from this <html-description-uri> as anchor
+
+**Response**
+```http
+HTTP/1.1 200 OK
 Link: <core-content-uri>; rel=describes
 ```
+
+</aside>
 
 This should be seen as an optional server-provided human-oriented view that describes and offers essential navigation and features concerning the actual identified resource.
 
@@ -87,15 +118,35 @@ In this approach, the resource description is provided in a machine actionable f
 The clear human-vs-machine equivalence of the descriptive role of these resources is achieved through the exact same typed link relations:
 
 
+<aside class="httpexchange" title="Machine-readable description discovery" id="machine-readable-description-discovery">
+
+**Request**
+```http
+HEAD <core-content-uri> HTTP/1.1
 ```
-# from the <core-content-uri> as anchor
+
+**Response**
+```http
+HTTP/1.1 200 OK
 Link: <ma-description-uri>; rel=describedby; type="application/ld+json"
 ```
 
+</aside>
+
+<aside class="httpexchange" title="Core content discovery from machine-readable description" id="core-content-from-machine-description">
+
+**Request**
+```http
+HEAD <ma-description-uri> HTTP/1.1
 ```
-# from this <ma-description-uri> as anchor
+
+**Response**
+```http
+HTTP/1.1 200 OK
 Link: <core-content-uri>; rel=describes
 ```
+
+</aside>
 
 
 ### Option - Serve both human and machine-ready descriptions
@@ -139,9 +190,15 @@ This example demonstrates a machine agent requesting a Marine Research dataset b
 
 All mentioned links refer to the last one as their local webmap of interconnected, related resources through this header in the HTTP-Response:
 
-```
+<aside class="httpexchange" title="Dataset linkset discovery" id="dataset-linkset-discovery">
+
+**Response**
+```http
+HTTP/1.1 200 OK
 Link: <https://marineinfo.org/id/dataset/1447-ls.json>; rel=linkset
-``` 
+```
+
+</aside>
 
 That linkset's content in turn describes the various uri in this pattern and their relative roles:
 Note how this also blends in the usage of [RT-P03]
