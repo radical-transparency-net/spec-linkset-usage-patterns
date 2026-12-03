@@ -18,6 +18,26 @@
       overflow-x: auto;
     }
 
+    /* Additional aside type to represent HTTP exchanges (request / response) */
+    aside.httpexchange {
+      padding: .5em;
+      border: 1px solid #5b9bd5;
+      border-left: .5em solid #5b9bd5;
+      margin: 1em auto;
+      page-break-inside: avoid;
+      background: #eef6ff;
+      color: var(--text);
+      counter-increment: httpexchange;
+      overflow: auto;
+      clear: both;
+    }
+    aside.httpexchange::before {
+      content: "HTTP Exchange " counter(httpexchange) ": " attr(title);
+      display: block;
+      padding-right: 0;
+      color: #1f4e79;
+    }
+
     body.darkmode .head p.logos img,
     body.darkmode .head a.logo img,
     body.darkmode .head img[src$="rt-logo.svg"] {
