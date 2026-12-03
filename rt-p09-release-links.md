@@ -61,6 +61,7 @@ flowchart LR
 
 In this example, MarineInfo.org manages `Dataset 90`. The conceptual URI points to the latest release, while the release itself anchors its identity via a DOI and points back to the series history.
 
+<aside class="example" title="Series Linkset (dataset-90.ls.json)">
 
 ```json
 {
@@ -73,8 +74,10 @@ In this example, MarineInfo.org manages `Dataset 90`. The conceptual URI points 
   ]
 }
 ```
+</aside>
 
-Release Linkset (dataset-90-v2.1.ls.json):
+<aside class="example" title="Release Linkset (dataset-90-v2.1.ls.json)">
+
 ```json
 {
   "linkset": [
@@ -88,15 +91,16 @@ Release Linkset (dataset-90-v2.1.ls.json):
   ]
 }
 ```
+</aside>
 
 Note that there are multiple competing formats out there to describe the 'history' (ie. the list of all known versions). This pattern does not enforce the use of any of these. 
 However, conforming to the rest of this pattern work, we:
 
 * Suggests to provide a profile conformity declaration ([RT-P01]) to guide consumers into how to parse the information.
 * Apply a simple linkset extension (adding keyword `version`) to complete this example.
-History Linkset (dataset/90/history)
 
 
+<aside class="example" title="History Linkset (dataset/90/history)">
 
 ```json
 {
@@ -125,7 +129,7 @@ History Linkset (dataset/90/history)
   ]
 }
 ``` 
-
+</aside>
 
 [RFC 5829]: https://www.rfc-editor.org/info/rfc5829                             "RFC 5829 Link Relation Types for Simple Version Navigation between Web Resources"
 [RT-P01]: ./rt-p01-profile-declaration.md                                         "Profile Declaration"
