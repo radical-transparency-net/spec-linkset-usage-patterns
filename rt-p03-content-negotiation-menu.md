@@ -63,12 +63,9 @@ Link: <variant2-uri> ; rel=alternate; type={mime2}; language={lang2}; profile={p
 Link: <variantN-uri> ; rel=alternate; type={mimeN}; language={langN}; profile={profN}
 ```
 
+<aside class="note">
+The applied parameters for the effective negotiation (by mimetype, language or profile) are to be independently provided in the link-relation.
 </aside>
-
-Note: The applied parameters for the effective negotiation (by mimetype, language or profile) are to be independently provided in the link-relation
-
-
-
 
 ### Representation Variant Level (Content)
 
