@@ -29,10 +29,18 @@ The movement toward Radical Transparency shifts the architectural burden from as
 
 Profile declarations are made using the profile link relation ([RFC 6906][RFC 6906]).
 
+<aside class="httpexchange" title="Profile declaration" id="check-resource-headers">
+
+**Request**
+```http
+HEAD <resource-uri> HTTP/1.1
 ```
-# from the original <resource-uri> as anchor
+**Response**
+```http
+HTTP/1.1 200 OK
 Link: <profile-uri>; rel=profile
 ```
+</aside>
 
 As Ludwig Wittgenstein's quote "meaning is use" would have it: the use of the profile-uri inside a profile-declaration gives it its meaning. Any resource declaring its conformance to a profile-uri, creates it as such: allowing to compare conformances, and reliably predict available affordances to any client.
 
