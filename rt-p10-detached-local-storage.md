@@ -66,13 +66,16 @@ Local Filesystem Directory:
 
 In this scenario, a marine biology pipeline downloads taxonomic record 36 (the European lobster, _Homarus gammarus_) from the WoRMS API. The pipeline downloads the bare JSON data as aphia-record-36.json, but writes a deterministic sidecar `aphia-record-36.json.ls.json` alongside it to preserve the Radical Transparency context.
 
-``` 
+<aside class="example" title="WoRMs Aphia Record Download">
+
+```text
 Local Filesystem Directory:
 +-- aphia-record-36.json         <-- Raw downloaded payload (untouched)
 +-- aphia-record-36.json.ls.json <-- Deterministic Sidecar (JSON Linkset, RFC 9264)
 ```
 
-Deterministic Sidecar (aphia-record-36.json.ls.json):
+Deterministic Sidecar (`aphia-record-36.json.ls.json`):
+
 ```json
 {
   "linkset": [
@@ -91,6 +94,7 @@ Deterministic Sidecar (aphia-record-36.json.ls.json):
   ]
 }
 ```
+</aside>
 
 [RFC 9264]: https://www.rfc-editor.org/info/rfc9264 "RFC 9264 Linksets"
 [RT-P01]: ./rt-p01-profile-declaration.md           "RT-P01"
