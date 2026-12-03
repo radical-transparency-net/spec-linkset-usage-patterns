@@ -50,7 +50,12 @@ This uses [RFC 5829] (Versioning) in a straightforward and minimalistic way:
 
 ### Design Considerations: Profile "Lazy Pinning"
 
-Following the semantic logic of [RT-P02], versioned profiles (e.g., an OGC WFS 2.2 profile) SHOULD include a `rel="http://schema.org/hasPart"` link to the abstract (timeless) variant of the profile. Because a specific versioned profile incorporates and narrows all guarantees of the timeless abstract profile, `P_v2.2 --hasPart--> P_abstract` follows the exact entailment direction of [RT-P02]. This allows an agent to discover the most specific version while inferring that the resource also conforms to the general guarantees of the abstract Profile.
+Following the semantic logic of [RT-P02], versioned profiles (e.g., an `OGC WFS 2.2` profile) SHOULD include a `rel="http://schema.org/hasPart"` link to the abstract (timeless) variant of the profile. Because a specific versioned profile (see figure below) incorporates and narrows all guarantees of the timeless abstract profile, the `hasPart` relation follows the exact entailment direction of [RT-P02]. This allows an agent to discover the most specific version while inferring that the resource also conforms to the general guarantees of the abstract `Profile`.
+
+```mermaid
+flowchart LR
+  a[P_v2.2] --hasPart--> b[P_abstract]
+```
 
 ## Implementation Example: MarineInfo Dataset Release 
 
