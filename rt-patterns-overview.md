@@ -48,8 +48,8 @@ As a quick reminder we round up and describe the core parts we rely upon, ensuri
 *   **[RFC 9309 (Robots Exclusion Protocol)][RFC 9309]**: Standardises `/robots.txt` as the entry gate to web resources and sitemaps.
 
 ### Web Discovery & Semantics
-*   **[sitemaps.org Protocol][sitemaps-org]**: Creates an optimised, high-volume, host-wide URL discovery mechanism as an extension to `robots.txt`.
-*   **[OAI ResourceSync (ANSI/NISO Z39.99)][resourcesync]**: Extends sitemaps with the `xmlns:rs` namespace and `<rs:ln>` elements to inject typed link relations directly into the XML feeds.
+*   **[Sitemaps.org Protocol][sitemaps-org]**: Creates an optimised, high-volume, host-wide URL discovery mechanism as an extension to `robots.txt`.
+*   **[OAI ResourceSync (ANSI/NISO Z39.99)][ResourceSync]**: Extends sitemaps with the `xmlns:rs` namespace and `<rs:ln>` elements to inject typed link relations directly into the XML feeds.
 *   **[FAIR Signposting][signposting] & [SignMap][signmaps]**: Defines a minimal, scholarly-focused set of usage patterns of link relations (`cite-as`, `describedby`, `item`, `type`, `license`, `author`).
 *   **[Schema.org] & [W3C DX-PROF][dx-prof]**: Provides the formal vocabularies (`schema:hasPart`, `prof:isProfileOf`) used to structure profile composition and description.
 
@@ -66,7 +66,7 @@ This is how we see these leading up to our usage patterns:
 2. For purposes of efficiency, simplicity and reuse, the [Linkset][RFC 9264] format delegates the publication of link relations from individual resources to Linkset resources.
 3. Useful (and thus reusable) link relations get claimed and assigned over various new IETF RFCs, as well as registered in the [IANA Link Relations Registry][IANA relreg].
 4. Among those, [the 'profile' link relation][RFC 6906] provides the bootstrap "conformance declaration strategy" for the Declare step of Radical Transparency.
-5. Centralised discovery mechanisms introduced by [sitemaps.org][sitemaps-org] get extended with the [OAI ResourceSync][resourcesync] namespace to allow disclosing directly the Link-relation on a host level. Thus removing the need for many detailed harvesting calls in the discovery process.
+5. Centralised discovery mechanisms introduced by [sitemaps.org][sitemaps-org] get extended with the [OAI ResourceSync][ResourceSync] namespace to allow disclosing directly the Link-relation on a host level. Thus removing the need for many detailed harvesting calls in the discovery process.
 6. The lightweight [FAIR Signposting][signposting] guidelines provide a first set of linkset patterns for a specific domain (scholarly resources).
 
 
@@ -87,15 +87,15 @@ The diagram below maps how these ten patterns interlock and build upon IANA regi
 | Pattern ID | Pattern Name | Goal & Technical Function | Foundational Standards | 
 | :--- | :--- | :--- | :--- | 
 | **RT-P01** | [Profile Declaration][RT-P01] | Allows a resource to explicitly declare its structural and semantic conformity using a global profile URI via `rel="profile"`. | [RFC 6906], [RFC 7284], [dx-prof] |
-| **RT-P02** | [Profile Composition][RT-P02] | Enables recursive inheritance of profile guarantees, allowing agents to infer broad compliance from specific declarations via `schema:hasPart`. | Schema.org (`hasPart`), [RFC 6906] |
+| **RT-P02** | [Profile Composition][RT-P02] | Enables recursive inheritance of profile guarantees, allowing agents to infer broad compliance from specific declarations via `schema:hasPart`. | [Schema.org](https://schema.org/) (`hasPart`), [RFC 6906] |
 | **RT-P03** | [Content Negotiation Menu][RT-P03] | Exposes the complete "menu" of available representations (formats, schemas, languages) alongside identity anchors for redirects. | [RFC 8288], [RFC 9264] (`rel="alternate"`, `rel="self"`) |
 | **RT-P04** | [No Landing Page Solution][RT-P04] | Restores direct machine access to core data payloads by routing PIDs to content, treating the HTML landing page as just another metadata variant. | [RFC 8574] (`rel="cite-as"`), [RFC 8288], [signposting] |
 | **RT-P05** | [Subsetting API][RT-P05] | Anchors dynamic API queries and filtered slices back to their parent API endpoint (`rel="collection"`), which in turn links to the source dataset PID (`rel="cite-as"`) and the API service contract (`rel="api-catalog"`, `rel="service-desc"`). | [RFC 9727], [RFC 6573], [RFC 8288], [OGCAPI] |
-| **RT-P06** | [Hostwide Resource Discovery][RT-P06] | Augments standard web crawling paths (`robots.txt` → `sitemap.xml`) with typed link relations using ResourceSync `<rs:ln>` or SignMaps. | [RFC 9309], [sitemaps-org], [resourcesync], [signmaps] |
-| **RT-P07** | [Catalogue Assistance][RT-P07] | Delegates large-scale asset discovery from flat sitemaps to specialised catalogue and register entry points (DCAT, OGC Records, STAC). | [resourcesync], [RFC 9727], [OGCAPI] |
+| **RT-P06** | [Hostwide Resource Discovery][RT-P06] | Augments standard web crawling paths (`robots.txt` → `sitemap.xml`) with typed link relations using ResourceSync `<rs:ln>` or SignMaps. | [RFC 9309], [sitemaps-org], [ResourceSync], [signmaps] |
+| **RT-P07** | [Catalogue Assistance][RT-P07] | Delegates large-scale asset discovery from flat sitemaps to specialised catalogue and register entry points (DCAT, OGC Records, STAC). | [ResourceSync], [RFC 9727], [OGCAPI] |
 | **RT-P08** | [Large Linkset Split-up][RT-P08] | Decomposes massive metadata link trees into smaller, cacheable, and lazy-loaded linkset fragments using `rel="item"` and `rel="collection"`. | [RFC 9264], [RFC 6573] |
 | **RT-P09** | [Release Linking][RT-P09] | Connects mutable conceptual resources ("latest") to immutable release snapshots (DOIs) and maps historical lineage. | [RFC 5829], [RFC 8574], [RFC 7089] |
-| **RT-P10** | [Detached Local Storage][RT-P10] | *Client-Side Extension:* Preserves web identity, licensing, and profile context for digital assets stored at rest via sidecar linksets and OS extended attributes. | [RFC 9264] (Relative Linksets), OS `xattr` |
+| **RT-P10** | [Detached Local Storage][RT-P10] | *Client-Side Extension:* Preserves web identity, licensing, and profile context for digital assets stored at rest via sidecar linksets and OS extended attributes. | [RFC 9264] (Relative Linksets), [OS `xattr`](https://manned.org/xattr.7) |
 
 
 ---
@@ -226,7 +226,7 @@ As captured in the domain model above, a single conceptual **Resource** (identif
                ; profile="https://semiceu.github.io/DCAT-AP/"
        ```
 
-     * **As a resource in its own right (`Representation —«is a»→ Resource`):** Whenever a representation is assigned its own distinct URI (such as `.../dataset/90.ttl` in **[RT-P03]**), that representation *is* itself an addressable web **Resource** (the vertical `«is a»` inheritance in the diagram). At that specific `<variant-uri>` anchor, the representation profile can therefore also be declared using standard **[RT-P01]** `rel="profile"` links—which is especially important for media types whose IANA MIME registrations do not formally support a `profile=` parameter on `Content-Type`.
+     * **As a resource in its own right (`Representation —«is a»→ Resource`):** Whenever a representation is assigned its own distinct URI (such as `.../dataset/90.ttl` in **[RT-P03]**), that representation *is* itself an addressable web **Resource** (the vertical `«is a»` inheritance in the diagram). At that specific `<variant-uri>` anchor, the representation profile can therefore also be declared using standard **[RT-P01]** `rel="profile"` links—which is especially important for media types whose IANA MIME registrations do not formally support a `profile` parameter on `Content-Type`.
 
 Finally, note the horizontal inheritance arrow (`Profile —«is a»→ Resource`): because every **Profile** is identified by a URI, a profile is itself a web **Resource**. As elaborated in **[RT-P01]** (`@LVL1` and `@LVL2`) and **[RT-P02]**, a profile URI can be dereferenced into its own representations (human documentation, SHACL shapes, OpenAPI contracts) and can declare its own conformity (`«conformsTo»`) to a meta-profile (such as [W3C DX-PROF][dx-prof] or [RO-Crate][ro-crate]).
 
@@ -301,7 +301,7 @@ We foresee upcoming future publications around the releases of these tools, and 
 [OGCAPI]: https://docs.ogc.org/is/18-062r2/18-062r2.html                        "OGC API - Processes - Part 1: Core"
 [signposting]: https://signposting.org/                                         "Signposting the Scholarly Web"
 [signmaps]: https://signposting.org/Signmap/                                    "An inventory technique for Signposting"
-[resourcesync]: https://www.openarchives.org/rs/1.1/resourcesync                "The ResourceSync Framework Specification"
+[ResourceSync]: https://www.openarchives.org/rs/1.1/resourcesync                "The ResourceSync Framework Specification"
 [sitemaps-org]: https://www.sitemaps.org/protocol.html                          "The Sitemaps protocol"
 [RT-P01]: ./rt-p01-profile-declaration.md                                       "Profile Declaration"
 [RT-P02]: ./rt-p02-profile-composition.md                                       "Profile Composition"
