@@ -58,35 +58,35 @@ Local Filesystem Directory:
 
 ## Design Considerations
 
-* **The Local-to-Global Bridge** Because the sidecar is a standard [RFC 9264 linkset][RFC 9264], it seamlessly handles heterogeneous environments. A desktop validation tool can read ./aphia-record-36.json, resolve its `rel=profile` target over the internet, and validate the local file against the global schema on-the-fly.
+* **The Local-to-Global Bridge** Because the sidecar is a standard [RFC 9264 linkset][RFC 9264], it seamlessly handles heterogeneous environments. A desktop validation tool can read ./aphia-record-107253.json, resolve its `rel=profile` target over the internet, and validate the local file against the global schema on-the-fly.
 * **Disconnected (Air-Gapped) Environments** In secure or offline contexts (such as maritime research vessels at sea), the targets in the sidecar can point to a replicated local register cache (as outlined in the OGC 26-021 architecture), allowing validation to succeed completely offline.
 
 
 ## Implementation Example: WoRMS Aphia Record Download
 
-In this scenario, a marine biology pipeline downloads taxonomic record 36 (the European lobster, _Homarus gammarus_) from the WoRMS API. The pipeline downloads the bare JSON data as aphia-record-36.json, but writes a deterministic sidecar `aphia-record-36.json.ls.json` alongside it to preserve the Radical Transparency context.
+In this scenario, a marine biology pipeline downloads taxonomic record 107253 (the European lobster, _Homarus gammarus_) from the WoRMS API. The pipeline downloads the bare JSON data as aphia-record-107253.json, but writes a deterministic sidecar `aphia-record-107253.json.ls.json` alongside it to preserve the Radical Transparency context.
 
 <aside class="example" title="WoRMs Aphia Record Download">
 
 ```text
 Local Filesystem Directory:
-+-- aphia-record-36.json         <-- Raw downloaded payload (untouched)
-+-- aphia-record-36.json.ls.json <-- Deterministic Sidecar (JSON Linkset, RFC 9264)
++-- aphia-record-107253.json         <-- Raw downloaded payload (untouched)
++-- aphia-record-107253.json.ls.json <-- Deterministic Sidecar (JSON Linkset, RFC 9264)
 ```
 
-Deterministic Sidecar (`aphia-record-36.json.ls.json`):
+Deterministic Sidecar (`aphia-record-107253.json.ls.json`):
 
 ```json
 {
   "linkset": [
     {
-      "anchor": "./aphia-record-36.json",
+      "anchor": "./aphia-record-107253.json",
       "profile": [{ "href": "https://marinespecies.org/ns/profiles/aphia-record+json" }],
       "cite-as": [{ "href": "https://doi.org/10.14284/170" }],
       "license": [{ "href": "https://creativecommons.org/licenses/by/4.0/" }],
       "alternate": [
         { 
-          "href": "https://marinespecies.org/id/taxname/36",
+          "href": "https://marinespecies.org/id/taxname/107253",
           "type": "text/turtle"
         }
       ]
