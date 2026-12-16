@@ -26,25 +26,55 @@ Implementation requires exposing these relations through standard web-linking me
 
 A standard response for a `<fragment-api-uri>` must include the `rel="collection"` link to the `<base-api-uri>` that identifies the webservice-API it is part of, typically this is the topmost URI of the service that functions as its entrypoint and is used as the core reference in any `api-catalog` as well as the anchor for further resources describing the API.
 
+<aside class="httpexchange" title="Fragment API collection link" id="fragment-api-collection-link">
+
+**Request**
+```http
+HEAD <fragment-api-uri> HTTP/1.1
 ```
-# from the original <fragment-api-uri> as anchor
+
+**Response**
+```http
+HTTP/1.1 200 OK
 Link: <base-api-uri>; rel=collection
 ```
 
+</aside>
+
 In turn, the `<base-api-uri>` should include a `rel=cite-as` link to the PID of the dataset where the served fragments are actually derived from.
 
+<aside class="httpexchange" title="Base API dataset identifier" id="base-api-dataset-identifier">
+
+**Request**
+```http
+HEAD <base-api-uri> HTTP/1.1
 ```
-# from the <base-api-uri> as anchor
+
+**Response**
+```http
+HTTP/1.1 200 OK
 Link: <dataset-pid-uri>; rel=cite-as
 ```
+
+</aside>
 
 Additionally the `<base-api-uri>` could also adhere to [RFC 9727], [RFC 8631] and our own [RT-P01]  leading to a more complete set of links, that can easily be encoded into one linkset, which can easily be connected to all `<fragment-base-uri>` as well:
 
 
+<aside class="httpexchange" title="API linkset discovery" id="api-linkset-discovery">
+
+**Request**
+```http
+HEAD <**-api-uri> HTTP/1.1
 ```
-# from any <**-api-uri> as anchor
+
+**Response**
+```http
+HTTP/1.1 200 OK
 Link: <core-api-linkset>; rel=linkset
 ```
+
+</aside>
 
 which in turn holds:
 
@@ -156,32 +186,55 @@ Applying the pattern straightforwardly simply means:
 
 ### API resources group up and provide a linkset
 
-Any of these commands: 
+The fragment API and the base API can be inspected with these requests:
 
-```
-curl -I https://marinespecies.org/rest/AphiaRecordsByVernacular/horseshoe%20crab?like=true&offset=1
-curl -I https://marinespecies.org/rest/
+<aside class="example" title="Fragment API inspection" id="fragment-api-inspection">
+
+**Request**
+```http
+HEAD /rest/AphiaRecordsByVernacular/horseshoe%20crab?like=true&offset=1 HTTP/1.1
+Host: marinespecies.org
 ```
 
-Sample Header Output:
-
-```
+**Response**
+```http
 HTTP/1.1 200 OK
-Link: <https://marinespecies.org/rest/>; rel=collection,
-      <https://marinespecies.org/rest/api-linkset.json>; rel=linkset
+Link: <https://marinespecies.org/rest/>; rel=collection
+Link: <https://marinespecies.org/rest/api-linkset.json>; rel=linkset
 ```
+
+</aside>
+
+<aside class="example" title="Base API inspection" id="base-api-inspection">
+
+**Request**
+```http
+HEAD /rest/ HTTP/1.1
+Host: marinespecies.org
+```
+
+**Response**
+```http
+HTTP/1.1 200 OK
+Link: <https://marinespecies.org/rest/>; rel=collection
+Link: <https://marinespecies.org/rest/api-linkset.json>; rel=linkset
+```
+
+</aside>
+
 
 ### The linkset provides the core links describing the API and its provenance
 
-Command: 
+<aside class="example" title="API linkset retrieval" id="api-linkset-retrieval">
 
-```
-curl https://marinespecies.org/rest/api-linkset.json
+**Request**
+```http
+GET /rest/api-linkset.json HTTP/1.1
+Host: marinespecies.org
 ```
 
-Sample Output:
-
-```
+**Response**
+```http
 HTTP/1.1 200 OK
 Content-type: application/linkset+json
 
@@ -211,18 +264,21 @@ Content-type: application/linkset+json
 }
 ```
 
+</aside>
+
 
 ### The API should be part of an api-catalog
 
-Command: 
+<aside class="example" title="API catalogue retrieval" id="api-catalogue-retrieval">
 
-```
-curl https://marinespecies.org/.well-known/api-catalog
+**Request**
+```http
+GET /.well-known/api-catalog HTTP/1.1
+Host: marinespecies.org
 ```
 
-Sample Output:
-
-```
+**Response**
+```http
 HTTP/1.1 200 OK
 Content-type: application/linkset+json
 
@@ -240,6 +296,7 @@ Content-type: application/linkset+json
 }
 ```
 
+</aside>
 
 
 

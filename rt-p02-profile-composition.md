@@ -29,20 +29,40 @@ Profiles can express being composed of others through having `rel=http://schema.
 
 The semantic interpretation of such composition is to read the declaration of conformance of any resource to a composing profile to include the implied declaration of conformance to the member (hasPart) profiles it holds.
 
-So in this pattern one would find the encoding in HTTP-headers:
+So in this pattern one would find the encoding in HTTP-headers.
 
+<aside class="httpexchange" title="Profile declaration" id="composite-profile-declaration">
+
+**Request**
+```http
+HEAD <resource-uri> HTTP/1.1
 ```
-# from the original <resource-uri> as anchor
+
+**Response**
+```http
+HTTP/1.1 200 OK
 Link: <composite-profile-uri>; rel=profile
 ```
 
-and then additionally: 
+</aside>
 
+An additional exchange retrieves the composition.
+
+<aside class="httpexchange" title="Composition declaration" id="profile-composition-declaration">
+
+**Request**
+```http
+HEAD <composite-profile-uri> HTTP/1.1
 ```
-# from the <composite-profile-uri> as anchor
-Link: <member-01-profile-uri>; rel=http://schema.org/hasPart,
-      <member-02-profile-uri>; rel=http://schema.org/hasPart
+
+**Response**
+```http
+HTTP/1.1 200 OK
+Link: <member-01-profile-uri>; rel=http://schema.org/hasPart
+Link: <member-02-profile-uri>; rel=http://schema.org/hasPart
 ```
+
+</aside>
 
 to actually mean that the original `<resource-uri>` is conforming to all of the profiles: `<composite-profile-uri>`, `<member-01-profile-uri>`, and `<member-02-profile-uri>`
 
@@ -92,28 +112,56 @@ The agent shall continue doing so recursively for the additional Profile URI it 
 
 ### Inference Rule Set (Conformance Detection Script)
 
-For any combination where:
+The following illustrates how a resource's conformance to a profile can be declared in multiple hops.
 
-- a resource declares conformance to a profile through
-  ```
-  # from any <resource-uri> anchor
-  Link: <profile-uri>; rel=profile
-  ```
-- and that profile declares composition to another profile through
-  ```
-  # from any <profile-uri> anchor
-  Link: <2nd-profile-uri>; rel=http://schema.org/hasPart
-  ```
-- and optionally both profiles are explicitly 'typed' through
-  ```
-  # from both <profile-uri> <2nd-profile-uri> anchor
-  Link: <http://www.w3.org/ns/dx/prof/Profile>; rel=type
-  ```
+<aside class="httpexchange" title="Resource declares conformance to profile">
 
-One can infer: 
+**Request**
+```http
+HEAD <resource-uri> HTTP/1.1
+```
 
-- the actual conformance declaration for the original `<resource-uri>` to be conforming to `<2nd-profile-uri>`; not only to `<profile-uri>`
+**Response**
+```http
+HTTP/1.1 200 OK
+Link: <profile-uri>; rel=profile
+```
 
+</aside>
+
+<aside class="httpexchange" title="Profile declares its composition">
+
+**Request**
+```http
+HEAD <profile-uri> HTTP/1.1
+```
+
+**Response**
+```http
+HTTP/1.1 200 OK
+Link: <2nd-profile-uri>; rel=http://schema.org/hasPart
+```
+
+</aside>
+
+_Optionally_, both profiles can be explicitly _typed_ as shown below using `<2nd-profile-uri>` as an example.
+
+<aside class="httpexchange" title="Profile is explicitly typed">
+
+**Request**
+```http
+HEAD <2nd-profile-uri> HTTP/1.1
+```
+
+**Response**
+```http
+HTTP/1.1 200 OK
+Link: <http://www.w3.org/ns/dx/prof/Profile>; rel=type
+```
+
+</aside>
+
+One can infer that `<resource-uri>` conforms to `<2nd-profile-uri>`, not only to `<profile-uri>`
 
 ## Implementation example
 
@@ -121,39 +169,44 @@ The following demonstrates inspecting HTTP-headers for MarineInfo.org assets.
 
 ### Resource Inspection:
 
-Command: 
+<aside class="httpexchange" title="MarineInfo resource inspection" id="marineinfo-resource-inspection">
 
-```
-curl -I https://marineinfo.org/id/dataset/90
+**Request**
+```http
+HEAD /id/dataset/90 HTTP/1.1
+Host: marineinfo.org
 ```
 
-Sample Header Output:
-
-```
+**Response**
+```http
 HTTP/1.1 200 OK
 Content-Type: text/turtle; charset=UTF-8
 Link: <https://marineinfo.org/profiles/dataset>; rel=profile
 ```
 
+</aside>
+
 
 ### Profile Inspection:
 
-Command: 
+<aside class="httpexchange" title="MarineInfo profile inspection" id="marineinfo-profile-inspection">
 
-```
-curl -I https://marineinfo.org/profiles/dataset
+**Request**
+```http
+HEAD /profiles/dataset HTTP/1.1
+Host: marineinfo.org
 ```
 
-Sample Header Output:
-
-```
+**Response**
+```http
 HTTP/1.1 200 OK
 Content-Type: text/turtle; charset=UTF-8
-Link: <http://www.w3.org/ns/dx/prof/Profile>; rel=type,
-      <https://marineinfo.org/profiles/dataset>; rel=describedby,
-      <https://semiceu.github.io/DCAT-AP/>; rel=http://schema.org/hasPart
+Link: <http://www.w3.org/ns/dx/prof/Profile>; rel=type
+Link: <https://marineinfo.org/profiles/dataset>; rel=describedby
+Link: <https://semiceu.github.io/DCAT-AP/>; rel=http://schema.org/hasPart
 ```
 
+</aside>
 
 
 

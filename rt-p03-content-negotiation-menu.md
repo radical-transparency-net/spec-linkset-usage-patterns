@@ -48,16 +48,22 @@ This leads to benefits for both design (overview and manageability) and operatio
 
 When a client accesses a Conceptual URI (i.e. one supporting content-negotiation), the server MUST signal the availability of the alternative representations during the response or redirection process.
 
+<aside class="httpexchange" title="Conceptual resource alternatives" id="conceptual-resource-alternatives">
+
+**Request**
+```http
+HEAD <concept-uri> HTTP/1.1
 ```
-# from the <concept-uri>  anchor
-Link: <variant1-uri>
-        ; rel=alternate; type={mime1}; language={lang1}; profile={prof1},
-      <variant2-uri>
-        ; rel=alternate; type={mime2}; language={lang2}; profile={prof2},
-      ...
-      <variantN-uri>
-        ; rel=alternate; type={mimeN}; language={langN}; profile={profN},
+
+**Response**
+```http
+HTTP/1.1 200 OK
+Link: <variant1-uri> ; rel=alternate; type={mime1}; language={lang1}; profile={prof1}
+Link: <variant2-uri> ; rel=alternate; type={mime2}; language={lang2}; profile={prof2}
+Link: <variantN-uri> ; rel=alternate; type={mimeN}; language={langN}; profile={profN}
 ```
+
+</aside>
 
 Note: The applied parameters for the effective negotiation (by mimetype, language or profile) are to be independently provided in the link-relation
 
@@ -68,10 +74,20 @@ Note: The applied parameters for the effective negotiation (by mimetype, languag
 
 Every representation variant (regardless of it being arrived at through any, one, or multiple redirects) MUST include the HTTP Link headers that anchor the variant back to the resource graph:
 
+<aside class="httpexchange" title="Representation identity link" id="representation-identity-link">
+
+**Request**
+```http
+HEAD <representation-uri> HTTP/1.1
 ```
-# from any actual <representation-uri>  anchor
+
+**Response**
+```http
+HTTP/1.1 200 OK
 Link: <concept-uri>; rel=self
 ```
+
+</aside>
 
 
 ### Variant Menu Level (Options)
@@ -80,13 +96,21 @@ The above link-relations can be coded into a reusable central linkset that funct
 
 In that case all uri playing a role in the pattern (i.e. the concept-resource, all representation-variants and the variant-menu) should simply refer to that available variant-menu-linkset through
 
+<aside class="httpexchange" title="Variant menu links" id="variant-menu-links">
+
+**Request**
+```http
+HEAD <uri> HTTP/1.1
 ```
-# from any <uri> anchor in this pattern
-Link: <variant-menu-lsjson-uri>
-        ; rel=linkset; type="application/linkset+json", 
-      <variant-menu-lstext-uri>
-        ; rel=linkset; type="application/linkset", 
+
+**Response**
+```http
+HTTP/1.1 200 OK
+Link: <variant-menu-lsjson-uri> ; rel=linkset; type="application/linkset+json"
+Link: <variant-menu-lstext-uri> ; rel=linkset; type="application/linkset"
 ```
+
+</aside>
 
 And additionally have it map out the relative roles and relations:
 
@@ -180,15 +204,23 @@ Variant Menu:   https://marineinfo.org/id/institute/36-ls.json
 The client requests the conceptual resource with a preference for turtle.
 The server redirects the agent while providing the linkset context.
 
-```
-curl -I "https://marineinfo.org/id/institute/36" -H "Accept: text/turtle"
+<aside class="httpexchange" title="Turtle content negotiation" id="turtle-content-negotiation">
+
+**Request**
+```http
+HEAD /id/institute/36 HTTP/1.1
+Host: marineinfo.org
+Accept: text/turtle
 ```
 
-```
+**Response**
+```http
 HTTP/1.1 303 See Other
 Location: https://marineinfo.org/id/institute/36.ttl
 Link: <https://marineinfo.org/id/institute/36-ls.json>; rel="linkset"; type="application/linkset+json"
 ```
+
+</aside>
 
 
 ### Representation Delivery with Menu Provisioning
@@ -196,26 +228,40 @@ Link: <https://marineinfo.org/id/institute/36-ls.json>; rel="linkset"; type="app
 The agent fetches the Turtle representation. 
 The response headers MUST restore the "Broken Chain" by providing the identity anchor and the alternate menu.
 
-```
-curl -I "https://marineinfo.org/id/institute/36.ttl" -H "Accept: text/turtle"
+<aside class="httpexchange" title="Turtle representation delivery" id="turtle-representation-delivery">
+
+**Request**
+```http
+HEAD /id/institute/36.ttl HTTP/1.1
+Host: marineinfo.org
+Accept: text/turtle
 ```
 
-```
+**Response**
+```http
 HTTP/1.1 200 OK
 Content-Type: text/turtle
 Link: <https://marineinfo.org/id/institute/36-ls.json>; rel="linkset"; type="application/linkset+json"
 ```
 
+</aside>
+
 
 ### Menu Delivery (Linkset retrieval)
 
-The agent can additionally check for the availability of other variants through
+The agent can additionally check for the availability of other variants through the following interaction.
 
-```
-curl -I "https://marineinfo.org/id/institute/36-ls.json" -H "Accept: application/linkset+json"
+<aside class="httpexchange" title="Variant menu retrieval" id="variant-menu-retrieval">
+
+**Request**
+```http
+GET /id/institute/36-ls.json HTTP/1.1
+Host: marineinfo.org
+Accept: application/linkset+json
 ```
 
-```
+**Response**
+```http
 HTTP/1.1 200 OK
 Content-Type: application/linkset+json
 
@@ -247,6 +293,7 @@ Content-Type: application/linkset+json
 }
 ```
 
+</aside>
 
 
 
