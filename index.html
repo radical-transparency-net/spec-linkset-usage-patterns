@@ -7,16 +7,17 @@
   <title>Radical Transparency — Linkset Usage Patterns (RT-P01 to RT-P10)</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
-  <script type="module" class="remove">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({ startOnLoad: true });
-  </script>
-
   <style>
     section img {
       max-width: 100%;
       height: auto;
       display: block;
+      margin: 1.25rem auto;
+    }
+
+    .mermaid {
+      display: flex;
+      justify-content: center;
       margin: 1.25rem auto;
     }
 
@@ -67,6 +68,27 @@
       });
     }
 
+    async function renderMermaidDiagrams() {
+      const blocks = document.querySelectorAll("pre > code.mermaid, pre.mermaid");
+      if (!blocks.length) return;
+
+      const nodes = [];
+      blocks.forEach((el) => {
+        const pre = el.tagName === "PRE" ? el : el.closest("pre");
+        const container = document.createElement("div");
+        container.className = "mermaid";
+        container.textContent = el.textContent.trim();
+        pre.replaceWith(container);
+        nodes.push(container);
+      });
+
+      const { default: mermaid } = await import(
+        "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs"
+      );
+      mermaid.initialize({ startOnLoad: false });
+      await mermaid.run({ nodes });
+    }
+
     var respecConfig = {
       specStatus: "unofficial",
       shortName: "rt-linkset-usage-patterns",
@@ -99,7 +121,8 @@
         "no-unused-dfns": false,
         "check-punctuation": false
       },
-      postProcess: [rewriteInternalPatternLinks]
+      diagrams: false,
+      postProcess: [rewriteInternalPatternLinks, renderMermaidDiagrams]
     };
   </script>
 </head>
