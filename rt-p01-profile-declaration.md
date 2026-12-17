@@ -106,8 +106,10 @@ The usefulness of this pattern does not require us to narrow down to only one of
 
 ## Sketch
 
-![profile declaration graph](./rt-p01-profile-declaration.svg)  
-*Sketch of the linkset-usage-pattern for profile-declaration* 
+<figure>
+	<img src="./rt-p01-profile-declaration.svg" alt="profile declaration graph">
+	<figcaption>Illustration of RT-P01</figcaption>
+</figure>
 
 ## Link Relations Used
 
