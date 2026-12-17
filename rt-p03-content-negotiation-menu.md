@@ -108,6 +108,7 @@ Link: <variant-menu-lstext-uri> ; rel=linkset; type="application/linkset"
 ```
 
 And additionally have it map out the relative roles and relations, shown in `application/linkset+json` syntax below:
+And additionally have it map out the relative roles and relations, shown in `application/linkset+json` syntax below:
 
 ```
 { "linkset":

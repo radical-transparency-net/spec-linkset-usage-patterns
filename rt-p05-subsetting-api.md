@@ -262,6 +262,8 @@ Content-type: application/linkset+json
 
 </aside>
 
+</aside>
+
 
 ### The API should be part of an API catalogue
 

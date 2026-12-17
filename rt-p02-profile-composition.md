@@ -163,7 +163,7 @@ One can infer that `<resource-uri>` conforms to `<2nd-profile-uri>`, not only to
 
 ## Implementation example
 
-The following demonstrates inspecting HTTP-headers for MarineInfo.org assets.
+The following demonstrates inspecting HTTP-headers for [MarineInfo.org](https://marineinfo.org/) assets.
 
 ### Resource Inspection:
 
