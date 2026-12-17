@@ -111,7 +111,7 @@ This should be seen as an optional server-provided human-oriented view that desc
 Note that, this option, still allows to provide (recommended) some machine-actionable description variant, possibly through an embedded HTML `<script type="application/ld+json">` tag.
 
 
-**Option (b)** - Only provide a core semantic model description, leaving human-centric description rendering to browser-plugin
+**Option (b)** Only provide a core semantic model description, leaving human-centric description rendering to browser-plugin
 
 In this approach, the resource description is provided in a machine actionable format (or multiple ones).
 
@@ -153,7 +153,7 @@ Link: <core-content-uri>; rel=describes
 
 Of course, both options can be combined.
 
-In that case, fitting the [RT-P03] pattern, the alternative description formats should refer each to other as `rel=alternate` variants. Each of which could additionally declare hints about `type=` and `profile=`.
+In that case, fitting the [RT-P03] pattern, the alternative description formats should refer to each other as `rel=alternate` variants. Each of which could additionally declare hints about `type=` and `profile=`.
 
 
 ## Sketch

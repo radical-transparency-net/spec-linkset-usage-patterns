@@ -16,7 +16,7 @@ The requirement for interoperability transcends simple data exchange; it necessi
 
 ### The Problem Space
 
-"Standards" are frequently insufficient for achieving guaranteed interoperability because they are designed for broad applicability, often containing numerous variables, optional parameters, and unrestricted payloads. In contrast, a `Profile` is a conceptual entity that captures the totality of guaranteed expectations for a digital asset. The architecture utilises `Profile` to narrow down the variables within a standard, thereby increasing agreement, certainties, and practical utility.
+"Standards" are frequently insufficient for achieving guaranteed interoperability because they are designed for broad applicability, often containing numerous variables, optional parameters, and unrestricted payloads. In contrast, a `Profile` is a conceptual entity that captures the totality of guaranteed expectations for a digital asset. The architecture utilises a `Profile` to narrow down the variables within a standard, thereby increasing agreement, certainties, and practical utility.
 
 ### Radical Transparency
 

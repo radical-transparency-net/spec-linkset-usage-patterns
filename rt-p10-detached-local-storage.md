@@ -66,7 +66,7 @@ Local Filesystem Directory:
 
 In this scenario, a marine biology pipeline downloads taxonomic record 107253 (the European lobster, _Homarus gammarus_) from the WoRMS API. The pipeline downloads the bare JSON data as aphia-record-107253.json, but writes a deterministic sidecar `aphia-record-107253.json.ls.json` alongside it to preserve the Radical Transparency context.
 
-<aside class="example" title="WoRMs Aphia Record Download">
+<aside class="example" title="WoRMS Aphia Record Download">
 
 ```text
 Local Filesystem Directory:

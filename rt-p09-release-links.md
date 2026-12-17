@@ -45,7 +45,7 @@ This uses [RFC 5829] (Versioning) in a straightforward and minimalistic way:
 | Relation Type | Specification | Technical Function | 
 | :--- | :--- | :--- | 
 | `rel="latest-version"` | RFC 5829 | Points from the conceptual series to the most recent, authoritative release. | 
-| `rel="version-history" ` | RFC 5829 | Points to a resource (like a Memento TimeMap) containing the full list of versions. | 
+| `rel="version-history"` | RFC 5829 | Points to a resource (like a Memento TimeMap) containing the full list of versions. | 
 | `rel="predecessor-version"` | RFC 5829 | Links a release to the version immediately preceding it in the history. |
 
 ### Design Considerations: Profile "Lazy Pinning"
