@@ -6,3 +6,4 @@ Thumbs.db
 *.tmp
 .agents/local/**
 .agents/rules/local-*
+.idea
