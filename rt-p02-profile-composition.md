@@ -93,6 +93,8 @@ See [IANA Link relations][IANA relreg].
 
 This pattern [RT-P02] specifically utilises `schema:hasPart` instead of the structural `rel="item"` ([RFC 6573]). 
 
+This distinction is made to prevent conceptual collision with patterns for structural decomposition ([RT-P08]) and life-cycle management ([RT-P09]):
+
 **Structural Logic ([RT-P05]/[RT-P08]/[RT-P09])** These patterns use `rel="item"` and `rel="collection"` for navigating groups (e.g., a catalogue to a dataset or a time-series to a release). In these cases, the "logical containment" is embodied by the collection.
 
 **Semantic Logic ([RT-P02])** In profile composition, the specific (composite) profile "contains" the more general components. By using `hasPart`, the semantics of "presumed inclusion" (inheritance) remain distinct from the purely hierarchical splitting of linksets.
