@@ -223,7 +223,7 @@ As captured in the domain model above, a single conceptual **Resource** (identif
        Link: <https://example.org/dataset/90.ttl>
                ; rel="alternate"
                ; type="text/turtle"
-               ; profile="https://semiceu.github.io/DCAT-AP/"
+               ; profile="https://semiceu.github.io/DCAT-AP/releases/3.0.1
        ```
 
      * **As a resource in its own right (`Representation —«is a»→ Resource`):** Whenever a representation is assigned its own distinct URI (such as `.../dataset/90.ttl` in **[RT-P03]**), that representation *is* itself an addressable web **Resource** (the vertical `«is a»` inheritance in the diagram). At that specific `<variant-uri>` anchor, the representation profile can therefore also be declared using standard **[RT-P01]** `rel="profile"` links—which is especially important for media types whose IANA MIME registrations do not formally support a `profile` parameter on `Content-Type`.
