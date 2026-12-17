@@ -65,6 +65,8 @@ HTTP/1.1 200 OK
 Link: <resource-pid-uri>; rel=cite-as
 ```
 
+</aside>
+
 This usage is fitting the intentions and ideas of the [FAIR-signposting 'Identifier' pattern](https://signposting.org/patterns/identifier/).
 
 Architects may still choose between two primary design options to fit this pattern.

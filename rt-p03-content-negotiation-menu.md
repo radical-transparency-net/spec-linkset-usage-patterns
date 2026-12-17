@@ -63,6 +63,8 @@ Link: <variant2-uri> ; rel=alternate; type={mime2}; language={lang2}; profile={p
 Link: <variantN-uri> ; rel=alternate; type={mimeN}; language={langN}; profile={profN}
 ```
 
+</aside>
+
 <aside class="note">
 The applied parameters for the effective negotiation (by mimetype, language or profile) are to be independently provided in the link-relation.
 </aside>
@@ -107,10 +109,11 @@ Link: <variant-menu-lsjson-uri> ; rel=linkset; type="application/linkset+json"
 Link: <variant-menu-lstext-uri> ; rel=linkset; type="application/linkset"
 ```
 
-And additionally have it map out the relative roles and relations, shown in `application/linkset+json` syntax below:
+</aside>
+
 And additionally have it map out the relative roles and relations, shown in `application/linkset+json` syntax below:
 
-```
+```json
 { "linkset":
   [
     { "anchor"   : "<concept-uri>",
